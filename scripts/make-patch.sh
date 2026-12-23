@@ -18,6 +18,14 @@ def ins(path, marker, block):
     s = s.replace(marker, block + marker, 1)
     p.write_text(s)
 
+def rep(path, marker, block):
+    p = pathlib.Path(path)
+    s = p.read_text()
+    assert marker in s, f'marker fehlt: {marker}'
+    assert s.count(marker) == 1, f'marker mehrdeutig: {marker!r}'
+    s = s.replace(marker, block, 1)
+    p.write_text(s)
+
 # 1) camss.h: Enum-Wert CAMSS_8150 nach CAMSS_7280
 ins(f"{T}/camss.h", "	CAMSS_7280,\n", "	CAMSS_8150,\n")
 # 2) camss.c: sm8150_resources nach sm6150_resources-Block
@@ -44,7 +52,7 @@ static const struct camss_resources sm8150_resources = {
 	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
 };
 """
-ins(f"{T}/camss.c", sm6150_tail, added)
+rep(f"{T}/camss.c", sm6150_tail, added)
 # 3) camss.c: compatible im of_device_id
 ins(f"{T}/camss.c", '\t{ .compatible = "qcom,sm6150-camss", .data = &sm6150_resources },\n',
     '\t{ .compatible = "qcom,sm8150-camss", .data = &sm8150_resources },\n')

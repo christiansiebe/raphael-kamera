@@ -12,7 +12,7 @@ follow-up device-tree and sensor patches.
 Signed-off-by: OpenHands <openhands@all-hands.dev>
 --- a/drivers/media/platform/qcom/camss/camss.c
 +++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -6341,6 +6341,27 @@
+@@ -6341,6 +6341,25 @@
  	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
  };
  
@@ -34,13 +34,11 @@ Signed-off-by: OpenHands <openhands@all-hands.dev>
 +	.csid_num = ARRAY_SIZE(csid_res_sm6150),
 +	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
 +};
-+	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
-+};
 +
  static const struct camss_resources sm6350_resources = {
  	.version = CAMSS_6350,
  	.pd_name = "top",
-@@ -6473,6 +6494,7 @@
+@@ -6473,6 +6492,7 @@
  	{ .compatible = "qcom,sdm660-camss", .data = &sdm660_resources },
  	{ .compatible = "qcom,sdm670-camss", .data = &sdm670_resources },
  	{ .compatible = "qcom,sdm845-camss", .data = &sdm845_resources },
