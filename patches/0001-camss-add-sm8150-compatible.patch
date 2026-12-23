@@ -1,5 +1,3 @@
-diff --git a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
-index dac8d2e..5e7c2e6 100644
 --- a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
 +++ b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
 @@ -1133,6 +1133,7 @@ static bool csiphy_is_gen2(u32 version)
@@ -18,8 +16,6 @@ index dac8d2e..5e7c2e6 100644
  	case CAMSS_8280XP:
  		regs->lane_regs = &lane_regs_sc8280xp[0];
  		regs->lane_array_size = ARRAY_SIZE(lane_regs_sc8280xp);
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 2123f63..e164f9a 100644
 --- a/drivers/media/platform/qcom/camss/camss.c
 +++ b/drivers/media/platform/qcom/camss/camss.c
 @@ -1950,6 +1950,223 @@ static const struct resources_icc icc_res_sm6350[] = {
@@ -274,8 +270,6 @@ index 2123f63..e164f9a 100644
  	{ .compatible = "qcom,sm8250-camss", .data = &sm8250_resources },
  	{ .compatible = "qcom,sm8550-camss", .data = &sm8550_resources },
  	{ .compatible = "qcom,sm8650-camss", .data = &sm8650_resources },
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 93d691c..a1993d5 100644
 --- a/drivers/media/platform/qcom/camss/camss.h
 +++ b/drivers/media/platform/qcom/camss/camss.h
 @@ -89,6 +89,7 @@ enum camss_version {
