@@ -22,6 +22,7 @@ make ARCH=arm64 CROSS_COMPILE="$CROSS" defconfig >/dev/null
 
 echo "==> enable camss + Abhängigkeiten"
 ./scripts/config \
+  --enable MODULES \
   --enable MEDIA_SUPPORT \
   --enable MEDIA_CAMERA_SUPPORT \
   --enable MEDIA_CONTROLLER \
@@ -32,12 +33,11 @@ echo "==> enable camss + Abhängigkeiten"
   --enable VIDEO_V4L2 \
   --enable V4L2_ASYNC \
   --module VIDEO_QCOM_CAMSS
+make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
 
-echo "==> modules_prepare"
-make ARCH=arm64 CROSS_COMPILE="$CROSS" modules_prepare -j"$NCPU" >/dev/null
-
-echo "==> build camss-Modul"
-make ARCH=arm64 CROSS_COMPILE="$CROSS" M=drivers/media/platform/qcom/camss modules -j"$NCPU"
+echo "==> voller Kernel-Build (erzeugt u.a. Module.symvers für Modpost)"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" -j"$NCPU" > build.log 2>&1 \
+  || { echo "FEHLER: Kernel-Build fehlgeschlagen (letzte Zeilen von build.log):"; tail -20 build.log; exit 1; }
 
 MOD=$(ls drivers/media/platform/qcom/camss/*.ko 2>/dev/null | head -1)
 [ -n "$MOD" ] && [ -f "$MOD" ] || { echo "FEHLER: kein camss-Modul gebaut"; exit 1; }
