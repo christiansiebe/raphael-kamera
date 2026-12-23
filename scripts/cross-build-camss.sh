@@ -36,8 +36,8 @@ echo "==> enable camss + Abhängigkeiten"
 echo "==> modules_prepare"
 make ARCH=arm64 CROSS_COMPILE="$CROSS" modules_prepare -j"$NCPU" >/dev/null
 
-echo "==> build camss.ko"
-make ARCH=arm64 CROSS_COMPILE="$CROSS" drivers/media/platform/qcom/camss/ -j"$NCPU"
+echo "==> build camss-Modul"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" M=drivers/media/platform/qcom/camss modules -j"$NCPU"
 
 MOD=$(ls drivers/media/platform/qcom/camss/*.ko 2>/dev/null | head -1)
 [ -n "$MOD" ] && [ -f "$MOD" ] || { echo "FEHLER: kein camss-Modul gebaut"; exit 1; }
