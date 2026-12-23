@@ -10,15 +10,19 @@ if [ ! -d linux ]; then
 fi
 
 CROSS="${CROSS:-aarch64-linux-gnu-}"
+CCACHE_BIN="${CCACHE_BIN:-}"
 NCPU="${NCPU:-$(nproc)}"
-
+[ -n "$CCACHE_BIN" ] && { command -v "$CCACHE_BIN" >/dev/null || { echo "fehlt: $CCACHE_BIN"; exit 2; }; }
 for tool in "${CROSS}"gcc make; do
   command -v "$tool" >/dev/null || { echo "fehlt: $tool"; exit 2; }
 done
 
+# Kbuild mit ccache: CROSS_COMPILE darf einen Kommando-Prefix wie "ccache " enthalten.
+MAKE_CROSS="${CCACHE_BIN:+${CCACHE_BIN} }${CROSS}"
+
 cd linux
 echo "==> arm64 defconfig"
-make ARCH=arm64 CROSS_COMPILE="$CROSS" defconfig >/dev/null
+make ARCH=arm64 CROSS_COMPILE="$MAKE_CROSS" defconfig >/dev/null
 
 echo "==> enable camss + Abhängigkeiten"
 ./scripts/config \
@@ -33,10 +37,10 @@ echo "==> enable camss + Abhängigkeiten"
   --enable VIDEO_V4L2 \
   --enable V4L2_ASYNC \
   --module VIDEO_QCOM_CAMSS
-make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
+make ARCH=arm64 CROSS_COMPILE="$MAKE_CROSS" olddefconfig >/dev/null
 
 echo "==> voller Kernel-Build (erzeugt u.a. Module.symvers für Modpost)"
-make ARCH=arm64 CROSS_COMPILE="$CROSS" -j"$NCPU" > build.log 2>&1 \
+make ARCH=arm64 CROSS_COMPILE="$MAKE_CROSS" -j"$NCPU" > build.log 2>&1 \
   || { echo "FEHLER: Kernel-Build fehlgeschlagen (letzte Zeilen von build.log):"; tail -20 build.log; exit 1; }
 
 MOD=$(ls drivers/media/platform/qcom/camss/*.ko 2>/dev/null | head -1)

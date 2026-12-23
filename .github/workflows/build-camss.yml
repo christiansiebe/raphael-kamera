@@ -20,13 +20,21 @@ jobs:
       - name: Install cross toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc-aarch64-linux-gnu make bc bison flex libssl-dev libelf-dev kmod
+          sudo apt-get install -y -qq gcc-aarch64-linux-gnu ccache make bc bison flex libssl-dev libelf-dev kmod
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-${{ runner.os }}-${{ inputs.kernel_tag || 'v7.2' }}-${{ hashFiles('patches/**', 'scripts/**', '.github/workflows/**') }}
+          restore-keys: |
+            ccache-${{ runner.os }}-${{ inputs.kernel_tag || 'v7.2' }}-
 
       - name: Fetch kernel source
         run: ./scripts/fetch-linux.sh "${{ inputs.kernel_tag || 'v7.2' }}"
 
       - name: Build camss.ko (arm64)
-        run: ./scripts/cross-build-camss.sh
+        run: CCACHE_BIN=ccache ./scripts/cross-build-camss.sh
 
       - name: Inspect module
         run: |

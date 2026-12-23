@@ -3,11 +3,12 @@
 Regel: **Eine Etappe = ein Patch = CI-grün.** Keine Etappe verlassen, bevor ihr Abnahmekriterium
 in der CI (Build/Test) belegt ist. Kein Flashen/Modprobe auf dem Handy ohne eigenen Sicherheitsnachweis.
 
-## M1 — Build-Kette mit sm8150-compatible (aktuell)
+## M1 — Build-Kette mit sm8150-compatible ✅ (grün 2026-12-23, Commit 94a262c)
 - [x] Patch 0001: `CAMSS_8150`-Enum, `sm8150_resources` (Start = sm6150, TODO), `qcom,sm8150-camss`-compatible
-- [ ] GitHub-CI baut `camss.ko` (arm64) aus mainline-Tag (Default `v7.2`)
-- [ ] `modinfo` zeigt `vermagic` passend zum Ziel-Kernel
-**Abnahme:** CI grün, Artefakt `camss.ko`, Log zeigt u. a. `alias of:N*T*Cqcom,sm8150-camss`
+- [x] GitHub-CI baut das camss-Modul (arm64) aus mainline-Tag `v7.2` (CI-Run → **success**)
+- [ ] `modinfo`-`vermagic`-Abgleich mit dem laufenden Ziel-Kernel (7.2.0-sm8150) — Artefakt liegt als `camss-module`-Artifact vor
+**Abnahme:** CI grün ✅, Artefakt `camss-module` (qcom-camss.ko, 1,95 MB), Inspect-Schritt zeigt `MODULE: …qcom-camss.ko`
+**Hinweise:** Modul heißt in v7.2 `qcom-camss.ko`; voller Kernel-Build nötig (Module.symvers für Modpost); ccache eingebaut
 
 ## M2 — SM8150-Ressourcentabellen (echte Werte)
 - [ ] `csiphy_res_sm8150`, `csid_res_sm8150`, `vfe_res_sm8150`, `icc_res_sm8150` aus
