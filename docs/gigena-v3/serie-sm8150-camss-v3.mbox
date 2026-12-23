@@ -1,0 +1,2643 @@
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990199;
+	b=FoMAUi1zEa0+wZvl+369nlkGPlpf7qmGpZQD/Wq2Fz9/jkgE2tFaD8ot1TOojwRnfM5H
+	 34eS3JXSFbz3ofJHTN8u/I9e8/wKY0a7PqhcuwiZVuypYMFJDg/cAVbvMobh6gtWi6jkU
+	 6jy6ln11NZGEy3jCoc7IppnKROilBI2UrXGGmnj8TEeiMmzBbPX3WKpylRL95Qmd5moE3
+	 4I0v/QGdGuNw9B6h6y19LX3sdIGG3LocKmvcgDeLEzY43UvVIkoPNj0OfK3RlMIeEYjT0
+	 G115QbVz5uOMWXCpJWAWEKCgC7weirVqSszXmDuwiWAlQHeu8lQpVTS/H9lUYwHYjDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990199;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bxEDg/6uv6KvrjforzjxYgizKhspeJzA9yZhl63ubF8=;
+	b=SuFjMOSFQz+9xzBgvRjtVylCKZsBBzuArYySrPK0NhuTBsY234rR7Lx9e1cPTdfxDg6z
+	 ySYZfV/bmUTRso9DY6GG3aJFqM2nk9x4VdDqvCwxDap1MJfuOTvzTb6PF96pGNZwn6edn
+	 QdeW7taLB4owaGtI4xf3SSoxdeu2YbKV3gr3LVRLut5pWRFyS8dgD3CjRE0GM/b8YLKnG
+	 0cxdMR5ILNPAvpD/7jhKgsEnyEno0a1PygMdgR+2CBmXS9D0KmuySnVPkPRSzNgzFfrsc
+	 6L2v0yGQq1bdnDOIEV5z6bdH1xnqY/LdjcMbVA0IbRsUT9q2BlAko6ToQjkwAXpytzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=NoSuu267;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3671606A329;
+	Fri,  6 Nov 2026 18:36:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=NoSuu267
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990198;
+	b=vXcPfdKhGehF4k4INYBYV7FjI64qzs2hwmjlyQb3ebmbNX87gqDgV7Tsb4x+v3ufnglo
+	 2wRtiY+9kd6QNbOFRqfECmlFY+euMaVXmoTxmnn+4KdZdhAt9igDWWVoTXSQTFBfKOEzn
+	 z+y67767gnqgrwv4/ALZiIjWMl/ArtjODLCMInESRSECm2VTOe3Xd2iSxu5s1MH8u5Nc5
+	 xPdZ9u7XYAE4WaMPPd6A/+YxoKtK+k+4x2YWLA1ewqtnyny0WfzQ025sN4ZWms2J6XT2s
+	 zMatY0XMjwV4O4IZ5s7turZTTgcEujpBhB22QhLHTy6iIKapkOQsAWz8zPMAdD5B7Cw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990198;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bxEDg/6uv6KvrjforzjxYgizKhspeJzA9yZhl63ubF8=;
+	b=DVzhW72VAt3iSmKANgXUHoLxkyIhxD2R8QvfPtZscix6jas27/j6a6Z3CX2JZ0qXa/J/
+	 R/8RrsYaUEMTUV1mB078rgvbewghp2dx65XQK2Uz94ObhsZQTAGzrP2gCLj82IsK7x3O8
+	 86v9gSjd55iTF8aMBifLd6MZQGmjNEn+hpmvve5JCL4Tp1w2svrRGfWUiksJks5Ss+LTb
+	 3itzBWH83/Z2khwAzeyYaJz2YeSKpMBVCPgCTtOoI/+SZYUM0Qw0cEqy+QQ6wRo47XsqL
+	 U4ySE9TVFMeul7A8VNRjQZhDZUZT7lwUTNabqGIsoAjb79IgJx8Z49w8CicIPrfr/hg==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD3AE1F008A1;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990198;
+	bh=bxEDg/6uv6KvrjforzjxYgizKhspeJzA9yZhl63ubF8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NoSuu267wYzQwsPu5qu93S6WluWrtIxj6uKFmmDx4RC46kAaRD4RG8+MfgD4o2HEa
+	 b7wdTN3j6JKTEReZ7x9OAT1LKgxMq/5kcvgc4uWogYBms6U9f/DxpWkTHyM8MzRPze
+	 NA4nIPj96SMmRghApurgVVuAf5hLtZaKDoYXanzGNd7EZhiU0ILukV73QJRGdZ8/hF
+	 +gYcWK7MLNRfs1dR+Yn72LGHE/tmZ7VTHqX4mnUhbSFKyKUjxMPAw8xIP0ZI7+L9Rl
+	 3X+4Np9w2lp4vO09CxIZ+jk6n/QMZwk6A080SEhz5CDTCvrmj7gZIlGe798WzCJYqD
+	 w1ohcvlBMfmlA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1F79C45E3F;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:33 +0000
+Subject: [PATCH v3 1/7] dt-bindings: i2c: qcom-cci: Document SM8150
+ compatible
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-1-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=1117;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=BOMUc49jkRpvHI7pH0yM1r2cOIOm5BH9Tmbbjx7uHKQ=;
+ b=Zg7HdmgXglhlQfa6xWtHr8kw+NywDUDBxeoDowYbBv55cKCKnTzo2cuwpHcUkyrcFCogo5kck
+ ed07u25+VzMA1dQf5SFrq7w2/XSyArRsEBHu2RHcnBY3bqQ4O4JnFSz
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+Add qcom,sm8150-cci as a CCI v2 compatible, with qcom,msm8996-cci as
+the fallback.
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+---
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Docu=
+mentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+index 1e8def25ec0e..1e7a8efaa398 100644
+--- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
++++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+@@ -39,6 +39,7 @@ properties:
+               - qcom,shikra-cci
+               - qcom,sm6150-cci
+               - qcom,sm6350-cci
++              - qcom,sm8150-cci
+               - qcom,sm8250-cci
+               - qcom,sm8450-cci
+               - qcom,sm8550-cci
+@@ -218,6 +219,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,sc7280-cci
++              - qcom,sm8150-cci
+               - qcom,sm8250-cci
+               - qcom,sm8450-cci
+     then:
+
+--=20
+2.56.0
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990200;
+	b=nDeZka0HNxpuSZWq7A5Mpdbj7XGMGSIESgD16hXJ3QIobsUz/btUyCMXU8y40psx6hBr
+	 +6McXWCBYheePm+wdmrjFvp5lU2boHkszMldqADEszq3r3DMBGEnaQTWxatx6sIVSgAou
+	 ZGDAktZJz1Xj7x+Feau/HvrWQgV4fYlF7wQL7d9dD8z2fICcGLH2u5iyY1QuSiQn8s2rf
+	 P/5IfEaDEgm/nEiAed0UiOaazTFet1KPbV+Vd4zWCZZv2ezo3K9kI5oLpwS3xTykXaHxt
+	 dl7nLk1AX3kwReEsMml92FoXaB1UjeIzFZNgGDXzyf8z361k7JWlOZpitzChrwdqZkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990200;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S4b+VA8Es0e7Gqn+7Rek6L4blVcmlZ6+aRj8kpIRYX4=;
+	b=IzSrERiMDxJ40FMk8mrkGfjgLNqPsdhTfTxw84egBVEMjrVd/Hu4HE5vkIfNedifF4sN
+	 UfwMrLAX64wYGevX9N8XRgMuGZ0gvH4kxSfMZh7GFdpBDbafpFyuB9Aoi/2NKBM3QWxqq
+	 F3nDg9UbVDa5Hl4rvanIYVpMHEZVArALccpqFzEd/9YMj93heR7luyJtCsgN6G1CwqQP/
+	 B2ES3e1U8RY1IFuUmajCZzeT2k4BcQ71zWH9RQJskbrW0fOIbtaR/WS8MIjdcC/pGd+OL
+	 ztdsIi4d+i9bwaNGDpOt3QtD1wNC3TWHaXzlxv+NHKdjkZQEdFUBVe2T7325P5vwjvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=lN+nI3r8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE8E606A339;
+	Fri,  6 Nov 2026 18:36:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=lN+nI3r8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990199;
+	b=29IrFZwBuNMxhyowuLSK0NHR7Sqhd6a8MhAX/63nAFaphTHtp80hJ6EH6Pf3RCm6D4wG
+	 z1OCntdYfN//UGIlFmpim8z691t+oZI/W3/DW/dFF0qpLGq2QLSqo1NtafT2WMx9RmCKc
+	 VX6Kz6oBxYgF2geF5xJtLRipM2Gnz+XWdc0aGGXKr9JzOuZms0gLjXCw21RB1N9ZiMR7D
+	 zdJYGloNOubg6LdnLCBLNUkb2yw2faOqAAiALuArSQQUJvz7tVdRo7hp5P6FPAVeXAysn
+	 baRFFQ9d5mPOcLxN1GFhidOs7rrUbyeRa6IcuXLbw9uKkkaa6v6k2YMSkNqfmIihxTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990199;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S4b+VA8Es0e7Gqn+7Rek6L4blVcmlZ6+aRj8kpIRYX4=;
+	b=SqL/AK9UOoseKnCIOLzJ+F+1sJPgYPj/O7a9LKS0eNpwpjNXObIHawPsiL2YcaA9ItB+
+	 XSs0lJXxEWvxB1mXuigoOB47g1+qyEOxPSZ9+lLnBO7yOZLskJjb08ny+umjf5+ibSTif
+	 W3Sgp2UHkWRTY75MdB9kQTOnvN7oCyIEs/UUVP2AskfkQI7+mGNCIZseUVZbrpC7Bulbb
+	 f7CNxZ87KrROGiP1TWq7U+78VAWsS9bAkD5lCJp8SzwvpwChJvOnuNtqvTBh981xB/Qgn
+	 ey9LhuVa0wzONcyPVCXRVOc4SerJQer+n/X+HCQlsaCRbqw+yfJ9O4+ks+13RXsjLnw==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD3F71F008A2;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990199;
+	bh=S4b+VA8Es0e7Gqn+7Rek6L4blVcmlZ6+aRj8kpIRYX4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lN+nI3r8xLjDfAByK4efo2IMD//rtvQuXMfL1UDYmgBeMIr7oNlHR9ZrcT8D0060l
+	 VQw4bVhufhbA5Ju+66mCZUNkgPg8GNIhF0AOHFMeg6meIBddrsTPRhEogzY/96goUN
+	 X0DbaRyTC92/Kb0Y9Jw8YVxIlvVsTvfeHDVHqkUxnUyWwyUa4/oUszMSgprRNMRFsq
+	 vo0ByJvl9EVvtnOMpkjvOU7uzyGS6IvZGKyxG3458lH+TEI+SGL9pu8YTS0c7sUOfj
+	 Z+TCn9LSU20JRoxGazBtZOw7dG4YddGr9b95wSIMyKNj7FGGKS2MSfbKJ6uCxLZdUT
+	 9S6y28B7oQH3A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2FD1747405;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:34 +0000
+Subject: [PATCH v3 2/7] dt-bindings: media: qcom,sm8150-camss: Add SM8150
+ CAMSS
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-2-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=10174;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=lAPvSNOJB8lII0U+qtMrDtqFoZDfOKFHLlca6xqLLMk=;
+ b=/d7qwhpKPMkhy+no9/2Frp28Q1YCfQVwySWuEdWXI9MgZjtznUPSIpjVs32Xw+l07UyvKoKmB
+ LzY9dsiKJoPDoDZ0o1O/fLEnylGIreBtRYlb43V3PDED8LWOM6LGqwL
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+Document the Qualcomm SM8150 Camera Subsystem. The IP integrates four
+CSIPHY, four CSID (two full and two lite), two VFE and two VFE-Lite
+instances, with 19 clocks, 8 interrupts, eight IOMMU streams, four
+interconnect paths and three power domains.
+
+The CSIPHY I/O spaces are not part of the CAMSS container device: each
+CSIPHY is driven by the dedicated qcom,sm8150-csi2-phy driver, so this
+binding only describes the VFE and CSID resources. Each CSI input port
+is described with data lanes starting at 1, as required by the CAMSS
+PHY mode.
+
+Describe SM8150 in a dedicated schema instead of reusing another SoC's
+schema.
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+---
+ .../bindings/media/qcom,sm8150-camss.yaml          | 285 +++++++++++++++++=
+++++
+ 1 file changed, 285 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/qcom,sm8150-camss.yaml=
+ b/Documentation/devicetree/bindings/media/qcom,sm8150-camss.yaml
+new file mode 100644
+index 000000000000..371ff1ce0bd2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/qcom,sm8150-camss.yaml
+@@ -0,0 +1,285 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/qcom,sm8150-camss.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm SM8150 Camera Subsystem (CAMSS)
++
++maintainers:
++  - Andrew Gigena <mail@andrewgigena.dev>
++
++description:
++  The CAMSS IP is a CSI decoder and ISP present on Qualcomm platforms.
++
++properties:
++  compatible:
++    const: qcom,sm8150-camss
++
++  reg:
++    maxItems: 8
++
++  reg-names:
++    items:
++      - const: vfe0
++      - const: csid0
++      - const: vfe1
++      - const: csid1
++      - const: vfe_lite0
++      - const: csid_lite0
++      - const: vfe_lite1
++      - const: csid_lite1
++
++  clocks:
++    maxItems: 19
++
++  clock-names:
++    items:
++      - const: camnoc_axi
++      - const: cpas_ahb
++      - const: vfe0_axi
++      - const: vfe0
++      - const: vfe0_cphy_rx
++      - const: vfe0_csid
++      - const: vfe1_axi
++      - const: vfe1
++      - const: vfe1_cphy_rx
++      - const: vfe1_csid
++      - const: vfe_lite0
++      - const: vfe_lite0_cphy_rx
++      - const: vfe_lite0_csid
++      - const: vfe_lite1
++      - const: vfe_lite1_cphy_rx
++      - const: vfe_lite1_csid
++      - const: gcc_ahb
++      - const: gcc_axi_hf
++      - const: gcc_axi_sf
++
++  interrupts:
++    maxItems: 8
++
++  interrupt-names:
++    items:
++      - const: vfe0
++      - const: csid0
++      - const: vfe1
++      - const: csid1
++      - const: vfe_lite0
++      - const: csid_lite0
++      - const: vfe_lite1
++      - const: csid_lite1
++
++  interconnects:
++    maxItems: 4
++
++  interconnect-names:
++    items:
++      - const: cam_ahb
++      - const: cam_hf_0_mnoc
++      - const: cam_sf_0_mnoc
++      - const: cam_hf_1_mnoc
++
++  iommus:
++    maxItems: 8
++
++  power-domains:
++    items:
++      - description: IFE0 GDSC - Image Front End, Global Distributed Switc=
+h Controller.
++      - description: IFE1 GDSC - Image Front End, Global Distributed Switc=
+h Controller.
++      - description: Titan Top GDSC - Titan ISP Block, Global Distributed =
+Switch Controller.
++
++  power-domain-names:
++    items:
++      - const: ife0
++      - const: ife1
++      - const: top
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    description:
++      CSI input ports, one per CSI2 PHY instance.
++
++    patternProperties:
++      "^port@[0-3]$":
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++
++        description:
++          Input port for receiving CSI data from a CSIPHY.
++
++        properties:
++          endpoint:
++            $ref: video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              data-lanes:
++                minItems: 1
++                maxItems: 4
++                items:
++                  minimum: 1
++                  maximum: 4
++
++              bus-type:
++                enum:
++                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
++
++            required:
++              - data-lanes
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - clock-names
++  - interconnects
++  - interconnect-names
++  - interrupts
++  - interrupt-names
++  - iommus
++  - power-domains
++  - power-domain-names
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/qcom,gcc-sm8150.h>
++    #include <dt-bindings/clock/qcom,sm8150-camcc.h>
++    #include <dt-bindings/interconnect/qcom,sm8150.h>
++    #include <dt-bindings/media/video-interfaces.h>
++
++    soc {
++        #address-cells =3D <2>;
++        #size-cells =3D <2>;
++
++        isp@acaf000 {
++            compatible =3D "qcom,sm8150-camss";
++
++            reg =3D <0 0xacaf000 0 0x4000>,
++                  <0 0xacb3000 0 0x1000>,
++                  <0 0xacb6000 0 0x4000>,
++                  <0 0xacba000 0 0x1000>,
++                  <0 0xacc4000 0 0x4000>,
++                  <0 0xacc8000 0 0x1000>,
++                  <0 0xaccb000 0 0x4000>,
++                  <0 0xaccf000 0 0x1000>;
++
++            reg-names =3D "vfe0",
++                        "csid0",
++                        "vfe1",
++                        "csid1",
++                        "vfe_lite0",
++                        "csid_lite0",
++                        "vfe_lite1",
++                        "csid_lite1";
++
++            clocks =3D <&camcc CAM_CC_CAMNOC_AXI_CLK>,
++                     <&camcc CAM_CC_CPAS_AHB_CLK>,
++                     <&camcc CAM_CC_IFE_0_AXI_CLK>,
++                     <&camcc CAM_CC_IFE_0_CLK>,
++                     <&camcc CAM_CC_IFE_0_CPHY_RX_CLK>,
++                     <&camcc CAM_CC_IFE_0_CSID_CLK>,
++                     <&camcc CAM_CC_IFE_1_AXI_CLK>,
++                     <&camcc CAM_CC_IFE_1_CLK>,
++                     <&camcc CAM_CC_IFE_1_CPHY_RX_CLK>,
++                     <&camcc CAM_CC_IFE_1_CSID_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_0_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_0_CPHY_RX_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_0_CSID_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_1_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_1_CPHY_RX_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_1_CSID_CLK>,
++                     <&gcc GCC_CAMERA_AHB_CLK>,
++                     <&gcc GCC_CAMERA_HF_AXI_CLK>,
++                     <&gcc GCC_CAMERA_SF_AXI_CLK>;
++
++            clock-names =3D "camnoc_axi",
++                          "cpas_ahb",
++                          "vfe0_axi",
++                          "vfe0",
++                          "vfe0_cphy_rx",
++                          "vfe0_csid",
++                          "vfe1_axi",
++                          "vfe1",
++                          "vfe1_cphy_rx",
++                          "vfe1_csid",
++                          "vfe_lite0",
++                          "vfe_lite0_cphy_rx",
++                          "vfe_lite0_csid",
++                          "vfe_lite1",
++                          "vfe_lite1_cphy_rx",
++                          "vfe_lite1_csid",
++                          "gcc_ahb",
++                          "gcc_axi_hf",
++                          "gcc_axi_sf";
++
++            interrupts =3D <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 467 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 469 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 360 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 359 IRQ_TYPE_EDGE_RISING>;
++
++            interrupt-names =3D "vfe0",
++                              "csid0",
++                              "vfe1",
++                              "csid1",
++                              "vfe_lite0",
++                              "csid_lite0",
++                              "vfe_lite1",
++                              "csid_lite1";
++
++            power-domains =3D <&camcc IFE_0_GDSC>,
++                            <&camcc IFE_1_GDSC>,
++                            <&camcc TITAN_TOP_GDSC>;
++
++            power-domain-names =3D "ife0",
++                                 "ife1",
++                                 "top";
++
++            interconnects =3D <&gem_noc MASTER_AMPSS_M0 0
++                             &config_noc SLAVE_CAMERA_CFG 0>,
++                            <&mmss_noc MASTER_CAMNOC_HF0 0
++                             &mc_virt SLAVE_EBI_CH0 0>,
++                            <&mmss_noc MASTER_CAMNOC_SF 0
++                             &mc_virt SLAVE_EBI_CH0 0>,
++                            <&mmss_noc MASTER_CAMNOC_HF1 0
++                             &mc_virt SLAVE_EBI_CH0 0>;
++
++            interconnect-names =3D "cam_ahb",
++                                 "cam_hf_0_mnoc",
++                                 "cam_sf_0_mnoc",
++                                 "cam_hf_1_mnoc";
++
++            iommus =3D <&apps_smmu 0x840 0x620>,
++                     <&apps_smmu 0x860 0x620>,
++                     <&apps_smmu 0xa40 0x620>,
++                     <&apps_smmu 0xa60 0x620>,
++                     <&apps_smmu 0xc40 0x620>,
++                     <&apps_smmu 0xc60 0x620>,
++                     <&apps_smmu 0xe40 0x620>,
++                     <&apps_smmu 0xe60 0x620>;
++
++            ports {
++                #address-cells =3D <1>;
++                #size-cells =3D <0>;
++
++                port@0 {
++                    reg =3D <0>;
++
++                    endpoint {
++                        bus-type =3D <MEDIA_BUS_TYPE_CSI2_DPHY>;
++                        data-lanes =3D <1 2 3 4>;
++                        remote-endpoint =3D <&csiphy0_out>;
++                    };
++                };
++            };
++        };
++    };
+
+--=20
+2.56.0
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990200;
+	b=LTPu+DjmPdWJlOZtRckDKn2TdhY9DBFosh1AaebMROrbUthy6IWAhx07FH0dH4sE0MqR
+	 CjixiiNftvx11RiboUnLoxru/gNMI1gKeLJu1sHeZ+6Lao1IvEuJMjWvBYL26IXOlh5Cr
+	 tguVr6Y/oWE23TepnS8nFpYIx0/V270f0caokucnmrxWARfLYTFVyfkrS74eKh+qi0NoV
+	 6UGmwJDfKw4SxLClDG5e5UaSMHJ1iWFEx8HSo9i7Yd9uYZqveOZ7oNnEUev1JMMBC+VbD
+	 nKM5Mj7ITAir+bu9xkGry9j4FqQL2Y65uZ9P5aZl0EYVeITB5EiRMfjxFq4lPTfJhYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990200;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=emTcu3Ju2+j6QK+m0/7PBNARIWWyENCaGsP9AEa7rGg=;
+	b=zBuRdfn1md0hKjdO/jLIVfk9TgDZdhQOkq74OEIFxtb74aHF5Yrr2ycr/l0rt9aKW7yr
+	 Xm0baF0toDvGBHxcVMj31OQoZ1FeaUA70WGr1ZipiDPJJzriafF2WyBwPQIQv7HFz/YMT
+	 g03pU8QTyqkIIMvWB9LseI02mGmJxys0S1CAsKFhn6colChjL8I1qYZHRFMGcn/4dx3eO
+	 2HJOO5dab2MWjVStTew160MhhiOVTkg8C44e3z1HOqKG9JEO6sRhUXyawje43MMagOhjV
+	 kT46++Vs3080YHvPhRiM1XmOidxUvwzMTVf1tfQWA/4DzFkm1GoB1chf5dUQsFFnSMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=XpqQJI1w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7228606D805;
+	Fri,  6 Nov 2026 18:36:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=XpqQJI1w
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990199;
+	b=ibu7JKbWlX+F9yzL1ABTHsYPyLj5EC4mk3LHClDb4/v3TpIQgJaUW1fBMLzq0IShJxLj
+	 SSErJjxW/OkWsBVEh0QTfxqdrmPf1/y6vKcAxt/bxBoey25XEFaMAewu+0vaLMZy4wk4L
+	 4WBR4kWAJRf0SD+qzRmR4ynWmaTdvuZ5loW6n2WgB2Nfx13GoWkftcDf/BGgd9cpdPQSP
+	 XNoNqKRGklGfpNEOwAKXQOy7+rVgIuUn0jb1EpJJMZ0ZybcfSFA+iMM0v6Td9yJ8BIysm
+	 MJpyHmaW4dhj86Fn9yDHxIb5SGB+VPsno/nQVAmTXDxRqcrzb10p6SHBoCXB7djacJg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990199;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=emTcu3Ju2+j6QK+m0/7PBNARIWWyENCaGsP9AEa7rGg=;
+	b=WCAoDfNI2gt9pWAjotTGP0brwUkCI+XbA1OM0LzrJ/LASwHNAi+mF9JfgCYmwppL+hPE
+	 FQhH40EMdcP5Mc0MybTQI5tTrIqFA6Ruexd1EaCCQ9v44RoloptD/22ECpdEQYK8rUY6G
+	 13NNpVMVgTQya0S3ZDyeSyA9PsdWUUZ9MoUSANp0JXwoP+jSJ/D4rWgHeZK/mtDIEm6Ou
+	 HO1y8/ylJUsfoixXT+I/+5oeEH24k+XYMgm/JtkPC30U/5xlu6oMmYZ9li8JXX/Hh/E5b
+	 Sl5clB4jP+1pB/Vz5k4ZVrduWcf77/wErTxsnJZlJSo/4SBqyOM2SnRsIrxDXTgWiRw==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B75991F008A3;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990199;
+	bh=emTcu3Ju2+j6QK+m0/7PBNARIWWyENCaGsP9AEa7rGg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XpqQJI1wn48AWmByVDtH+GpRCV8yNNJ7KdKBc08TrXXtl0suAChYFer4esydL3hmb
+	 qiLT+mWUEISrH8jkxXAbk8LrnxWMTZpTo9hbnSuM5/mh3I/b0A8Lny5EOToFYjkkSo
+	 Jo+38RiLPHH00G0A9TZNI29dvAAh/JFIrZUhrUkMDTaWnbqqCOU/BK1mBoNqtADekp
+	 j+M6RyGoKJFonXVpapanXa7EvZLQ7rAD/PqwOhC+gARnD9l5LuHlZ2+P4szh2XWWME
+	 G8xnX4KQGhuEpDWWmFrH/Nl337CjWFX77PxL/7sg2bM6V+v3WTqoNgK7C1OIKTwx5q
+	 HKqQSLRtKFVLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F77F47819;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:35 +0000
+Subject: [PATCH v3 3/7] dt-bindings: phy: qcom,sm8150-csi2-phy: Add SM8150
+ CSI2 PHY
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-3-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=4862;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=4StL/0cZR1pFiugSPlhrlX0GIRod4xaFwYZMPXIq5uU=;
+ b=rq1wgRFBH69KD9ie9nj8PIdAORsADHLf4ffIJIaka/kMmLNX+F8ANwuv/JwtLum1w7czf5MpO
+ 2HLV4M8CMEPDEMpNiBAbfq6ZqBw7hmIzyYzQe/qhw+8/K0ePDV2baBP
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+Document the Qualcomm SM8150 MIPI CSI2 D-PHY. The PHY sits between the
+CSI2 sensor and the CAMSS CSI decoder and is fed by the CSIPHY "core" and
+"timer" clocks, the TITAN top power domain and the vdda-phy/vdda-pll
+supplies.
+
+Unlike the X1E80100 C-PHY/D-PHY combo PHY, SM8150 only has a D-PHY, has
+no separate AHB clock and no MMCX/MX power domains, so describe it in a
+dedicated schema.
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+---
+ .../bindings/phy/qcom,sm8150-csi2-phy.yaml         | 163 +++++++++++++++++=
+++++
+ 1 file changed, 163 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/phy/qcom,sm8150-csi2-phy.yam=
+l b/Documentation/devicetree/bindings/phy/qcom,sm8150-csi2-phy.yaml
+new file mode 100644
+index 000000000000..86d8970d1119
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/qcom,sm8150-csi2-phy.yaml
+@@ -0,0 +1,163 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/qcom,sm8150-csi2-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm SM8150 SoC CSI2 PHY
++
++maintainers:
++  - Andrew Gigena <mail@andrewgigena.dev>
++
++description:
++  Qualcomm MIPI CSI2 D-PHY. Connects MIPI CSI2 sensors to Qualcomm's Camera
++  CSI decoder (CAMSS).
++
++properties:
++  compatible:
++    const: qcom,sm8150-csi2-phy
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 2
++
++  clock-names:
++    items:
++      - const: core
++      - const: timer
++
++  interrupts:
++    maxItems: 1
++
++  operating-points-v2: true
++
++  opp-table:
++    type: object
++
++  power-domains:
++    maxItems: 1
++
++  power-domain-names:
++    items:
++      - const: top
++
++  vdda-phy-supply:
++    description: Phandle to a 0.88V regulator supply to a PHY.
++
++  vdda-pll-supply:
++    description: Phandle to a 1.2V regulator supply to a PHY PLL.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description:
++          Sensor input. A single sensor is described by a single endpoint =
+with
++          one to four data lanes, numbered 1-4. The clock lane is position=
+ 0.
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              bus-type:
++                enum:
++                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
++                default: 4
++
++              data-lanes:
++                minItems: 1
++                maxItems: 4
++                items:
++                  minimum: 1
++                  maximum: 4
++
++            required:
++              - data-lanes
++              - remote-endpoint
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Output to the CAMSS CSI input port.
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++  - operating-points-v2
++  - power-domains
++  - power-domain-names
++  - vdda-phy-supply
++  - vdda-pll-supply
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,sm8150-camcc.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/media/video-interfaces.h>
++
++    phy@ac65000 {
++        compatible =3D "qcom,sm8150-csi2-phy";
++        reg =3D <0xac65000 0x1000>;
++
++        clocks =3D <&camcc CAM_CC_CSIPHY0_CLK>,
++                 <&camcc CAM_CC_CSI0PHYTIMER_CLK>;
++        clock-names =3D "core",
++                      "timer";
++
++        interrupts =3D <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>;
++
++        operating-points-v2 =3D <&csiphy0_opp_table>;
++
++        power-domains =3D <&camcc TITAN_TOP_GDSC>;
++        power-domain-names =3D "top";
++
++        vdda-phy-supply =3D <&vreg_l5a_0p88>;
++        vdda-pll-supply =3D <&vreg_l12a_1p2>;
++
++        csiphy0_opp_table: opp-table {
++            compatible =3D "operating-points-v2";
++
++            opp-400000000 {
++                opp-hz =3D /bits/ 64 <400000000>;
++            };
++        };
++
++        ports {
++            #address-cells =3D <1>;
++            #size-cells =3D <0>;
++
++            port@0 {
++                reg =3D <0>;
++
++                endpoint {
++                    bus-type =3D <MEDIA_BUS_TYPE_CSI2_DPHY>;
++                    data-lanes =3D <1 2 3 4>;
++                    remote-endpoint =3D <&sensor_out>;
++                };
++            };
++
++            port@1 {
++                reg =3D <1>;
++
++                endpoint {
++                    remote-endpoint =3D <&camss_csi0_in>;
++                };
++            };
++        };
++    };
+
+--=20
+2.56.0
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990199;
+	b=oxT9M08eGc/uqgdU4oB/11V7yjkYqOYnYyTgN3pTr1CQBpQhobhHkN5XY00TAPFzoFZd
+	 b2niQ95mXomoZuk4Zhqh7yufpeVKORdOilHels8qdf+bNyqVWjh9WYbX1PvzISLIJ/1Ji
+	 fS3kOrpQdMG170NF1yyOIakHU94GMVv6e22hVdCOvRnFfI4u0Fg5zkrW9vl3AhOKccirs
+	 Rr6ASzUpu05Lli00EEdA+H7+oFPKUeaQRutey5nFA/v+eWrrdx86vMUcT/WTPzoVQjGbb
+	 v2r5goe+bXuPPXZLuNmdrbkxesesw1SN6GpxCSW0qL8JvufARPaHl2m1Kyz+W2bMTJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990199;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ctcEZ6a9ns7YHknubQjF7OevDKpWpr2m6oZDDAn2eh4=;
+	b=jclkzLUvE4m1U1zAi7V+ZtfS/LSTBFac800DwN5EnWLqWx4i+xknvPr6JkvUK71rKTBM
+	 cvfb0fqRsuBQH0uYFeyh+IOoF62HCNmrTen9f8/AV1VzZ5mjdGrnkPWp3Y3X4Nv+d4Xve
+	 Z7a9uqSjIY5bpX6GdwJfIYT8SYho82EouSNWj01NlxJ5zUB2ILwMH5Yd49yvWEoBpvKwI
+	 yqbiaeGIUUSKQhruyii4QTm3FlSHcmyHbO4nSB0h9FDCYtcAf6fpRP6Ct7dMfq0Q4rBng
+	 r61zS8dRXbN+7sezg0hd/iGmJBG37ASyBKbeeGD2boV25hNt2umpQCmgGKcUSDNWJTw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b="J/k9mSlw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE78606A326;
+	Fri,  6 Nov 2026 18:36:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=J/k9mSlw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990199;
+	b=tXBsJgY9QvEXjgC9mZ1oqGwSlI+y72oaom4PN/BJY/xOYFIx3cBeL5wZiTbYYYoma5Ra
+	 xN0YlWae8kr4+1BQSqTKdjjjOi+Pzjqlx4wTffIN427D18yr5loDprYMfRCDCPm53YfVN
+	 RjLg8NoWsmYbwOfIWW1j4osgfRwmewhGrpHcHAqbuouk1yaSEh/7qkdUFa6IYAll1e8SI
+	 CHGihSSiwWPo8aSnHaj6wNVKKbv7B1gdNQNgQXanBquN01cECD10n59J0QPI08csz1aHX
+	 l6ahw3Qt9i06hq10vlV5/fz00sXSfEycKc2cd74hV3KDZL+P0M5yjkg5kln8jN8eI8w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990199;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ctcEZ6a9ns7YHknubQjF7OevDKpWpr2m6oZDDAn2eh4=;
+	b=vdGVdVJ5JTC6L9hs6m8zRhVLozeBRpbY5ALGEFAAd+tNjfQeq3phdzvW1b8/QhOdcU+0
+	 OwJupksT1UO0BsioEZYHby0TOYNFtYrSxpPSlGP4yzV9IaXel7N4nRv5t4CjV+XX41I7Q
+	 MnrLsHxKwRVDuWE+lJpmUdLSh5IGUNWqHwU4G0JfV+8Cjr2x5U0PsbX1j3dolwILnh1JH
+	 qAuaeRZoOv7PNWjPDNho2AicfK/HttXs2tDOuggcjS1k4YWh2HOrMyKP7sy4gm0CP0PYH
+	 xq7gSAg5CR4TTlVAU/99D5oH3m4Wmg2pgiWlhnINaBMH857BnwUQOW96LqNxThsGfMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C727D1F008A4;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990199;
+	bh=ctcEZ6a9ns7YHknubQjF7OevDKpWpr2m6oZDDAn2eh4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=J/k9mSlwP4hSYZbvLzAP+h6oNoyZPOKWihxOytxj4qPc8doXB32kV94YgNNscClP2
+	 3Kv5LZLxDCrO6A8svDNghrDcI2Dkga5+OiSBCp7XXfkgmdWL4GKaM/1wVCqAhtoCwY
+	 Xq5JOIVptT28lnlgQSqMf3vDDREE20DCPdDrPOyB7hO1JcBkuYQbyFCKhWty/vXR7D
+	 XsIXW8rIt2ddnG6aW7c7ikJXlqOnm2P1N5PfABGa42amsVio9zE1z21qYUoFegmQGZ
+	 XF/fce3TWpUiJtGF4pHz016wG6qCh8nxcUl4kIj6KWwlM9/XT+qHIA5+hksjdeeLuQ
+	 ug7RidFENmK1Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F5A94781D;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:36 +0000
+Subject: [PATCH v3 4/7] media: qcom: camss: Match VFE lite clocks by name
+ prefix
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-4-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=2177;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=RKXBqJzp5jx1oO13mVy3JGt1LTgj4JwjvJ23lzdf2Vg=;
+ b=pYp3wGGx24nx3RQs/uM68jjw91qjhA54KzVks5zInjKDvgsrjRK40Pq5jZGxUGXkWe0RqKT4s
+ kFoiJZYWW+9DN1jzG0xNruH04CTSWPOBKwBxb5v1kw7COZqtwWWOPJE
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+vfe_match_clock_names() builds the expected lite clock name from
+vfe->id, but vfe->id is the index of the VFE in the resources array.
+On SoCs where the lite VFEs come after the full VFEs, the generated
+name is vfe_lite2, vfe_lite3, ... and never matches the actual
+vfe_lite0/vfe_lite1 clocks, so their rates are never programmed.
+
+Restrict the new prefix match to numbered "vfe_liteN" clocks (digit
+check) to avoid matching aux clocks, leaving the pre-existing
+vfe_lite_name and bare "vfe_lite" matches unchanged.
+
+This affects SM8150, SC7280 and SC8280XP. On a Pixel 4 (SM8150),
+streaming through VFE-lite0 left cam_cc_ife_lite_0_clk at 19.2 MHz and
+failed with "VFE reset timeout".
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+---
+ drivers/media/platform/qcom/camss/camss-vfe.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/=
+platform/qcom/camss/camss-vfe.c
+index 2680a9914765..29e04d097116 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+@@ -9,6 +9,7 @@
+  */
+ #include <linux/clk.h>
+ #include <linux/completion.h>
++#include <linux/ctype.h>
+ #include <linux/interrupt.h>
+ #include <linux/iommu.h>
+ #include <linux/mutex.h>
+@@ -346,6 +347,7 @@ static u32 vfe_src_pad_code(struct vfe_line *line, u32 =
+sink_code,
+ 	case CAMSS_6350:
+ 	case CAMSS_7280:
+ 	case CAMSS_8x96:
++	case CAMSS_8150:
+ 	case CAMSS_8250:
+ 	case CAMSS_8280XP:
+ 	case CAMSS_8300:
+@@ -914,6 +916,9 @@ static int vfe_match_clock_names(struct vfe_device *vfe,
+ 	return (!strcmp(clock->name, vfe_name) ||
+ 		!strcmp(clock->name, vfe_lite_name) ||
+ 		!strcmp(clock->name, "vfe_lite") ||
++		(vfe->res->is_lite &&
++		 !strncmp(clock->name, "vfe_lite", 8) &&
++		 isdigit((unsigned char)clock->name[8])) ||
+ 		!strcmp(clock->name, "camnoc_axi") ||
+ 		!strcmp(clock->name, "camnoc_rt_axi"));
+ }
+@@ -2006,6 +2011,7 @@ static int vfe_bpl_align_rdi(struct vfe_device *vfe)
+ 	case CAMSS_6150:
+ 	case CAMSS_6350:
+ 	case CAMSS_7280:
++	case CAMSS_8150:
+ 	case CAMSS_8250:
+ 	case CAMSS_8280XP:
+ 	case CAMSS_8300:
+
+--=20
+2.56.0
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990201;
+	b=icTZ+KEaBGGZFwDhD0Q/qFJ57tvEz7rN9xOOyuomO6DBTHr92RynJMxOLOrn7iVQebwL
+	 NLJW71P4ZDUWn+kKfablTixAFZxvMY+m1QQAuApvBOGIURrFF2PbYek/pyQX/c9u17WPn
+	 0yCTmlVvJ5EH7BBrBCPmnVRJbdaxCM9Q6B7yHyV6vJ6BcWrLDighLnXwN3tMmLfX3RX0C
+	 nTcn1y+IMQp/PlUKUXkoPIobUkT89jeeLpk7x0oEQ2VNlaTwjyOp8LJ4dyXObhZqb7daU
+	 9Mt06YZQVV1RJIXziGBiVGczgNh9SeJIqNi9lqzWwKws/awKcSYA6ubbtAtFSjCJXVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990201;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vjQlTRsQBcuSOXbJdtTEbKsFD8aomlnMM/LY1cLLkl0=;
+	b=wzyEww0qVvmtOWYRgjuA49un20l+hwVwHVyrZLTUAN7RExSLxtIcLh29FHvCRg6FfP9+
+	 jFPQwRDtt8ySIByOUG4W2P9gz92MpudqANKupR+Ot7AdjUP6rg5GdGX6WjI2DBOwyFMzg
+	 Xoew0ZtTV76q4nZtvmUspp1QlyWkxhh5z6PWUrX2dgpIBi26l3+KdV4HuZhFOz+SD5YMI
+	 WT+kTD/GOMuxFGMJZgSTM5taqJ2UDiTM7/USOKFhk6/gszpHSqQtEZNSyoV9QdGfT/JsG
+	 TF6MdBEI/khW0RrWYjQBOxzulnZv5jtRhgcyhI5eQT9j1uoQLxsPz4jlDY9y0l36acw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=TISD4Ygz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9492606A33F;
+	Fri,  6 Nov 2026 18:36:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=TISD4Ygz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990200;
+	b=lw7e0CdZcfU246yZ21IjMqfd4v3xBENivYc6duJasKmww5tzK+JImtm7XKGsamHfsNCc
+	 6AyAAfISOj9vrKvvbPykUxKLsfka/rdVudBCfyx6b6PFJhPqfrDSWIl3M6Okw58Gistf6
+	 yOT2rangnxyyMdXLpHbNnc4YOCNnSw8SHSJfa3iFXd3YtHxkabwp/RFlF6XA/+VsZAx5e
+	 87pQBB/iCR6zxQ7g9YWn0LSHett8Ydbvpz/4YyBgtZu2Aubg6cinxN7xnZ4CRUjZOkIk4
+	 73VumeHN2qYqs4njcXAQwoPAmd2ImTjCzH1uzV5rdZAllezovc5uEipmcmRoGURJGKA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990200;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vjQlTRsQBcuSOXbJdtTEbKsFD8aomlnMM/LY1cLLkl0=;
+	b=O9Eon3UAWRuRjTitbAvPKl5mwGWRM6afvZCPP/PeEntzW7fBDCRjGdy4swQjVsLcqHvT
+	 5S9yhf13n6HfG1rY0BG5+3UsHWBjXnl7RqL0unsLebYRkpOB8PCl5q4fqyBX7u+cu+6I7
+	 72LLKqy1npCdBzgyb+C3VOw3xTNe4WlI1lwv2GXenDycG/tLFBjU9zXlwmMHbi3V4tazu
+	 kSr4Wr6QMgN/2ztvujhpL0PxfAX8R05r3+QSp7JRBbQNhLiU4wZDntSNpTvmwKp9XKpq1
+	 tCjWInqlc/cA7IzCiT2z3YsO9m/MYzLkj/G6LhIpFYqF+4l4opgOzMzC5pQ2UkfZJhg==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E75A81F008A6;
+	Fri,  6 Nov 2026 18:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990200;
+	bh=vjQlTRsQBcuSOXbJdtTEbKsFD8aomlnMM/LY1cLLkl0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TISD4YgzQ6xSMlq1gMA7uiM3M1AtgBwxIgd/N9lYLnc8Bkdq63n8LCBherTVoeVzu
+	 HB6bfte+kOaLC1AlBwlv8NISm/Tw7hGWXlb2NeqddLhlMmCKEz7FclBX5yoBXDy4KO
+	 QJPLrt92o5ikbeh3c/6WlqyFsCFJQDyBx3LCh3tGPp0O89jVDqNT8xrmfMUzxs3VF8
+	 yGSjbZWQt1PHZMIF9plE0YOI8FOjK/bbQT7k1Q4xQNPTSqzhPzBKjv6ylh4huKnfnL
+	 aduIW4NkTnYeOBwUlLJUltx4R8lFeaOa0yrJ8Oe2olioi1zpDtR13UCnSx4aVrKceH
+	 xAS5FK2dOXgOA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5F62747821;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:37 +0000
+Subject: [PATCH v3 5/7] media: qcom: camss: Add support for SM8150
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-5-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=9431;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=XGER5/nNLrxHHeVeD6R2PB2HfzasWHcrEstJmcRUSE8=;
+ b=C12fe012US7MHoklcemqZuXkiv373tUub/PiWXw6henB+4DXDLKj0aBQ6JexS/Fky4Ld/A6v1
+ ZI4b4W51TZhDFWyx+vKS+EuhSwAIr26j1WJK9lKZ23kCS5XZeSzEhCA
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+Add CAMSS platform data for the Qualcomm SM8150 SoC. The camera
+subsystem contains four CSIPHY, four CSID (two full and two lite), two
+VFE and two VFE-Lite instances.
+
+The hardware reuses the existing 3-phase 1.0 CSIPHY, Gen2 CSID and
+VFE 17x implementations; the CSIPHY uses the SC8280XP lane register
+layout. Add CAMSS_8150 to the version enum and to the shared code
+paths, then add the per-block clock, regulator, power domain,
+interrupt and interconnect resources.
+
+The CSIPHY resources are reduced to id/hw_ops/formats only; clocks,
+regulators, registers and interrupts are owned by the dedicated CSI2
+PHY driver.
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+---
+ .../platform/qcom/camss/camss-csiphy-3ph-1-0.c     |   2 +
+ drivers/media/platform/qcom/camss/camss.c          | 231 +++++++++++++++++=
+++++
+ drivers/media/platform/qcom/camss/camss.h          |   1 +
+ 3 files changed, 234 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c b/dri=
+vers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
+index dac8d2ecf799..5e7c2e67ae88 100644
+--- a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
++++ b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
+@@ -1133,6 +1133,7 @@ static bool csiphy_is_gen2(u32 version)
+ 	case CAMSS_6150:
+ 	case CAMSS_6350:
+ 	case CAMSS_7280:
++	case CAMSS_8150:
+ 	case CAMSS_8250:
+ 	case CAMSS_8280XP:
+ 	case CAMSS_8300:
+@@ -1235,6 +1236,7 @@ static int csiphy_init(struct csiphy_device *csiphy)
+ 		regs->lane_regs =3D &lane_regs_sm8250[0];
+ 		regs->lane_array_size =3D ARRAY_SIZE(lane_regs_sm8250);
+ 		break;
++	case CAMSS_8150:
+ 	case CAMSS_8280XP:
+ 		regs->lane_regs =3D &lane_regs_sc8280xp[0];
+ 		regs->lane_array_size =3D ARRAY_SIZE(lane_regs_sc8280xp);
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/plat=
+form/qcom/camss/camss.c
+index c54185c93a8a..da4d2213fd3d 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -1940,6 +1940,223 @@ static const struct resources_icc icc_res_sm6350[] =
+=3D {
+ 	},
+ };
+=20
++static const struct camss_subdev_resources csiphy_res_sm8150[] =3D {
++	/* CSIPHY0 - clocks/regs/supplies owned by PHY driver */
++	{
++		.csiphy =3D {
++			.id =3D 0,
++			.hw_ops =3D &csiphy_ops_3ph_1_0,
++			.formats =3D &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY1 - clocks/regs/supplies owned by PHY driver */
++	{
++		.csiphy =3D {
++			.id =3D 1,
++			.hw_ops =3D &csiphy_ops_3ph_1_0,
++			.formats =3D &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY2 - clocks/regs/supplies owned by PHY driver */
++	{
++		.csiphy =3D {
++			.id =3D 2,
++			.hw_ops =3D &csiphy_ops_3ph_1_0,
++			.formats =3D &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY3 - clocks/regs/supplies owned by PHY driver */
++	{
++		.csiphy =3D {
++			.id =3D 3,
++			.hw_ops =3D &csiphy_ops_3ph_1_0,
++			.formats =3D &csiphy_formats_sdm845
++		}
++	},
++};
++
++static const struct camss_subdev_resources csid_res_sm8150[] =3D {
++	/* CSID0 */
++	{
++		.regulators =3D {},
++		.clock =3D { "vfe0_csid", "vfe0_cphy_rx", "vfe0", "vfe0_axi" },
++		.clock_rate =3D { { 400000000, 480000000, 600000000 },
++				{ 0 },
++				{ 0 },
++				{ 0 } },
++		.reg =3D { "csid0" },
++		.interrupt =3D { "csid0" },
++		.csid =3D {
++			.hw_ops =3D &csid_ops_gen2,
++			.parent_dev_ops =3D &vfe_parent_dev_ops,
++			.formats =3D &csid_formats_gen2
++		}
++	},
++	/* CSID1 */
++	{
++		.regulators =3D {},
++		.clock =3D { "vfe1_csid", "vfe1_cphy_rx", "vfe1", "vfe1_axi" },
++		.clock_rate =3D { { 400000000, 480000000, 600000000 },
++				{ 0 },
++				{ 0 },
++				{ 0 } },
++		.reg =3D { "csid1" },
++		.interrupt =3D { "csid1" },
++		.csid =3D {
++			.hw_ops =3D &csid_ops_gen2,
++			.parent_dev_ops =3D &vfe_parent_dev_ops,
++			.formats =3D &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE0 */
++	{
++		.regulators =3D {},
++		.clock =3D { "vfe_lite0_csid", "vfe_lite0_cphy_rx", "vfe_lite0" },
++		.clock_rate =3D { { 400000000, 480000000, 600000000 },
++				{ 0 },
++				{ 0 }, },
++		.reg =3D { "csid_lite0" },
++		.interrupt =3D { "csid_lite0" },
++		.csid =3D {
++			.is_lite =3D true,
++			.hw_ops =3D &csid_ops_gen2,
++			.parent_dev_ops =3D &vfe_parent_dev_ops,
++			.formats =3D &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE1 */
++	{
++		.regulators =3D {},
++		.clock =3D { "vfe_lite1_csid", "vfe_lite1_cphy_rx", "vfe_lite1" },
++		.clock_rate =3D { { 400000000, 480000000, 600000000 },
++				{ 0 },
++				{ 0 }, },
++		.reg =3D { "csid_lite1" },
++		.interrupt =3D { "csid_lite1" },
++		.csid =3D {
++			.is_lite =3D true,
++			.hw_ops =3D &csid_ops_gen2,
++			.parent_dev_ops =3D &vfe_parent_dev_ops,
++			.formats =3D &csid_formats_gen2
++		}
++	}
++};
++
++/*
++ * cpas_ahb is left at the CAMCC default 80 MHz; it is not matched by
++ * vfe_match_clock_names(). The VFE/VFE-Lite rates are set from the
++ * remaining clock-rate tables.
++ */
++static const struct camss_subdev_resources vfe_res_sm8150[] =3D {
++	/* VFE0 */
++	{
++		.regulators =3D {},
++		.clock =3D { "gcc_axi_hf", "gcc_axi_sf", "cpas_ahb", "camnoc_axi",
++			   "vfe0", "vfe0_axi" },
++		.clock_rate =3D { { 0 },
++				{ 0 },
++				{ 0 },
++				{ 19200000, 150000000, 266666667, 320000000, 400000000, 480000000 },
++				{ 400000000, 558000000, 637000000, 847000000, 950000000 },
++				{ 0 }, },
++		.reg =3D { "vfe0" },
++		.interrupt =3D { "vfe0" },
++		.vfe =3D {
++			.line_num =3D 4,
++			.is_lite =3D false,
++			.has_pd =3D true,
++			.pd_name =3D "ife0",
++			.hw_ops =3D &vfe_ops_170,
++			.formats_rdi =3D &vfe_formats_rdi_845,
++			.formats_pix =3D &vfe_formats_pix_845
++		}
++	},
++	/* VFE1 */
++	{
++		.regulators =3D {},
++		.clock =3D { "gcc_axi_hf", "gcc_axi_sf", "cpas_ahb", "camnoc_axi",
++			   "vfe1", "vfe1_axi" },
++		.clock_rate =3D { { 0 },
++				{ 0 },
++				{ 0 },
++				{ 19200000, 150000000, 266666667, 320000000, 400000000, 480000000 },
++				{ 400000000, 558000000, 637000000, 847000000, 950000000 },
++				{ 0 }, },
++		.reg =3D { "vfe1" },
++		.interrupt =3D { "vfe1" },
++		.vfe =3D {
++			.line_num =3D 4,
++			.is_lite =3D false,
++			.has_pd =3D true,
++			.pd_name =3D "ife1",
++			.hw_ops =3D &vfe_ops_170,
++			.formats_rdi =3D &vfe_formats_rdi_845,
++			.formats_pix =3D &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE_0 */
++	{
++		.regulators =3D {},
++		.clock =3D { "gcc_axi_hf", "gcc_axi_sf", "cpas_ahb", "camnoc_axi", "vfe_=
+lite0" },
++		.clock_rate =3D { { 0 },
++				{ 0 },
++				{ 0 },
++				{ 19200000, 150000000, 266666667, 320000000, 400000000, 480000000 },
++				{ 320000000, 400000000, 480000000, 600000000 }, },
++		.reg =3D { "vfe_lite0" },
++		.interrupt =3D { "vfe_lite0" },
++		.vfe =3D {
++			.is_lite =3D true,
++			.line_num =3D 4,
++			.hw_ops =3D &vfe_ops_170,
++			.formats_rdi =3D &vfe_formats_rdi_845,
++			.formats_pix =3D &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE_1 */
++	{
++		.regulators =3D {},
++		.clock =3D { "gcc_axi_hf", "gcc_axi_sf", "cpas_ahb", "camnoc_axi", "vfe_=
+lite1" },
++		.clock_rate =3D { { 0 },
++				{ 0 },
++				{ 0 },
++				{ 19200000, 150000000, 266666667, 320000000, 400000000, 480000000 },
++				{ 320000000, 400000000, 480000000, 600000000 }, },
++		.reg =3D { "vfe_lite1" },
++		.interrupt =3D { "vfe_lite1" },
++		.vfe =3D {
++			.is_lite =3D true,
++			.line_num =3D 4,
++			.hw_ops =3D &vfe_ops_170,
++			.formats_rdi =3D &vfe_formats_rdi_845,
++			.formats_pix =3D &vfe_formats_pix_845
++		}
++	}
++};
++
++static const struct resources_icc icc_res_sm8150[] =3D {
++	{
++		.name =3D "cam_ahb",
++		.icc_bw_tbl.avg =3D 38400,
++		.icc_bw_tbl.peak =3D 76800,
++	},
++	{
++		.name =3D "cam_hf_0_mnoc",
++		.icc_bw_tbl.avg =3D 2097152,
++		.icc_bw_tbl.peak =3D 2097152,
++	},
++	{
++		.name =3D "cam_hf_1_mnoc",
++		.icc_bw_tbl.avg =3D 2097152,
++		.icc_bw_tbl.peak =3D 2097152,
++	},
++	{
++		.name =3D "cam_sf_0_mnoc",
++		.icc_bw_tbl.avg =3D 2097152,
++		.icc_bw_tbl.peak =3D 2097152,
++	},
++};
++
+ static const struct camss_subdev_resources csiphy_res_8250[] =3D {
+ 	/* CSIPHY0 */
+ 	{
+@@ -5725,6 +5942,19 @@ static const struct camss_resources sm6350_resources=
+ =3D {
+ 	.vfe_num =3D ARRAY_SIZE(vfe_res_sm6350),
+ };
+=20
++static const struct camss_resources sm8150_resources =3D {
++	.version =3D CAMSS_8150,
++	.pd_name =3D "top",
++	.csiphy_res =3D csiphy_res_sm8150,
++	.csid_res =3D csid_res_sm8150,
++	.vfe_res =3D vfe_res_sm8150,
++	.icc_res =3D icc_res_sm8150,
++	.icc_path_num =3D ARRAY_SIZE(icc_res_sm8150),
++	.csiphy_num =3D ARRAY_SIZE(csiphy_res_sm8150),
++	.csid_num =3D ARRAY_SIZE(csid_res_sm8150),
++	.vfe_num =3D ARRAY_SIZE(vfe_res_sm8150),
++};
++
+ static const struct camss_resources sm8250_resources =3D {
+ 	.version =3D CAMSS_8250,
+ 	.pd_name =3D "top",
+@@ -5824,6 +6054,7 @@ static const struct of_device_id camss_dt_match[] =3D=
+ {
+ 	{ .compatible =3D "qcom,sdm845-camss", .data =3D &sdm845_resources },
+ 	{ .compatible =3D "qcom,sm6150-camss", .data =3D &sm6150_resources },
+ 	{ .compatible =3D "qcom,sm6350-camss", .data =3D &sm6350_resources },
++	{ .compatible =3D "qcom,sm8150-camss", .data =3D &sm8150_resources },
+ 	{ .compatible =3D "qcom,sm8250-camss", .data =3D &sm8250_resources },
+ 	{ .compatible =3D "qcom,sm8550-camss", .data =3D &sm8550_resources },
+ 	{ .compatible =3D "qcom,sm8650-camss", .data =3D &sm8650_resources },
+diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/plat=
+form/qcom/camss/camss.h
+index 7dc2fd9f03e0..74d8cc2921be 100644
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -89,6 +89,7 @@ enum camss_version {
+ 	CAMSS_8x39,
+ 	CAMSS_8x53,
+ 	CAMSS_8x96,
++	CAMSS_8150,
+ 	CAMSS_8250,
+ 	CAMSS_8280XP,
+ 	CAMSS_8300,
+
+--=20
+2.56.0
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990201;
+	b=zMfd7bUAkMGLXWWl7VpnCr0TGS8EupvQmL1gaUGWq5IMnRTOEme7/e9aLqgRaXOH9OGP
+	 cDdsdWeldPUBGvohJX4lvGIMdPAqhA8Tb4g8oNbfjDmz7DF4l19kZ3tXh7XSoIQGluIwg
+	 qGvEBUfmAcgb1J+EImcGROEsQNGuXFBa4UQN6ILhjMkzjih2GGXMOWCqEpaSKinzldLwG
+	 Hlo2V+kyVjooxErs1iARJYDWpIDEOqEo6nVCyTBcBnXJOwn/h7wg91jQf98gRic43MlF3
+	 zgA7v0w5KhcYP8zfyr8e7KG22tQ/r0nqD8Cmh1g3HB6uHx4WvltMpAJWt15E3qW8LbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990201;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Dt7q0TJzzQeL7Mvp56yys7MljcKH2JzQSHy8DMjhZuc=;
+	b=S/do/bUBzlhRbg7XgRFIpHr194M6vG2TxBla+JU1CYj5yS127CyVMXUPSc1ovHbvK8K2
+	 pKoZM+/yuXEw8jmd3/MKFfr5dbdq59d4yBL74ihaCbCQJV3BqcEscf0J8eyHAt+sUbZyr
+	 ju5jKbSFDYUkdULG1SayFc5r3TkHxyNpvaQtUv4IBkG+7jf6mi5emDuywQtFTckwIUW5j
+	 QYVjNPuBArpaw/pvRXB10oqu/X1gQK88540P+nAQsjIo6Rt4of6J7WF2p2x5fkUG9arTx
+	 zDmEbjZVUcaq9Cj7xAPZBz2QXTh6W5MiS4KdryCMicifb1P8k1/dp1N8qdft4i8vf0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=DHbdTdQU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35177606D822;
+	Fri,  6 Nov 2026 18:36:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=DHbdTdQU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990200;
+	b=DXlhDYDVOn3TR8bUJzfMCxQ4VaqMPW8T+nacsbJc5frI3RZIhsiRsb5h/6h28wIpBNlQ
+	 1/TwtjZtdjDwL+/3RyI/E98q8QjetrOE/6cru3t2KkvUeecPnJtVLftStmhCYMoaMFI0T
+	 RT9bsgHl7SjMM7idU7pTUp3BvIjV4HXrRwuhrrqaBVwBioCM7stZrV5WD+xCmDxnP3p0d
+	 MzqVV0pdb5jCu3avVeswD1azj6SN7/Set1de4IvOqm5TVZVEwJkVLG4fYt//qPxP1iuWO
+	 1FzevkQ4nntMt7k4SC6Ps63l9OjeKsd/qQbgQrUZaHjaiQzExUkSXnDAVmX88K47QIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990200;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Dt7q0TJzzQeL7Mvp56yys7MljcKH2JzQSHy8DMjhZuc=;
+	b=Zl5khL0qEulXwJGdnfXV9IlSerJRnAx13ljWatmTVqnPLCau27Gjh1zPo+3Kq9kTNOEI
+	 n7JMR/8hUIBmuGKlNUtbrG+TsB+W69KsVeuDrvhXwlYQuQswRDNbRrebOs26/5E75FaHa
+	 Pn4wqs1eNbP7jDdL/u4EtH0OmvvOA9tzPqXJnH7CuwQrqJotOc+8rHq815QgwjEwWIQ1/
+	 xJk3dffHSXPARAj0art/xi2VnNdlF+oKrCEiNs6+f3rOwdDWfXNiAI5VD5GZk0h0KqQ+k
+	 sANNX0h+58LCGFr7fWTjRKijRINPtl/lQ/bMV/91v9QqxbNGa2P7/AnG+K3+yLkFVOg==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E55351F008A5;
+	Fri,  6 Nov 2026 18:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990200;
+	bh=Dt7q0TJzzQeL7Mvp56yys7MljcKH2JzQSHy8DMjhZuc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DHbdTdQU7hww4IrVeXQ82uSWjZlz5x0v+xzLdS+muVVTAi4XJU3VJa6Sv6CG6hqJz
+	 2DNAAvIKrdSvpi0IB1//Rwvng24CjBU1+kuCS2k35hrDCJYd4Y6EOxkCKpSJg93LBx
+	 N82sNYesiGw+cSeTk29iYSSlVJKyqybbtnMt4H1L7lK4oxOagirLMWls6/BnHddadS
+	 aP3Dmzv8eiYI4Q76wsMNFb6mPOcvuEfUEBsTYetQJNY9CS5VhiwBDsJ2oYVD5QSZAQ
+	 BBoc8zXpk0rqEQ0Gqt8RdTpQ2IRL2y5D9EkOkGjxxDkLaG7tYROUdUcqboD+3Y5Rrs
+	 yE62DkQzAMZhQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6F1DE47825;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:38 +0000
+Subject: [PATCH v3 6/7] phy: qcom-mipi-csi2: Add SM8150 CSI2 DPHY support
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-6-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=10225;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=fAFtbuNKrv0SCgpDRGKPsktmDHYGiaUp7Ava6AeGnlc=;
+ b=VAG5fKZPSbi0SHPgrNKQFBE+LBfJrV3lrDvIKjb+aoy3awnqy8KYfv8K41EH57gBArh3uy9w0
+ vkqIMpYTnVnDcQj6a8CVt+rp7d1s34v9Aw6VOGMTVpsm7FThq0I01WT
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+Add SM8150 platform data to the CSI2 DPHY driver so that SM8150 can use
+the dedicated PHY driver instead of the CAMSS-integrated CSIPHY.
+
+The SM8150 CSIPHY uses the SC8280XP lane register layout, as already
+used by the CAMSS driver, so reuse that table, dropping the DNP entries,
+which the new PHY driver does not program. The PHY is fed by the "core"
+and "timer" clocks, the vdda-phy and vdda-pll supplies, and the Titan top
+power domain, which is not scaled.
+
+The timer clock is pinned to 300 MHz via a new timer_rate_hz soc field
+(SM8150 timer only supports 19.2/300 MHz). SM8150 is ordered before
+X1E80100 as it predates it (7 nm vs 4 nm). A detach of the
+platform-attached single power domain is done before attaching by name,
+so single-domain SoCs do not fail with -EEXIST.
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+---
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c | 97 ++++++++++++++++++=
+++++
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c     | 16 +++-
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2.h          |  4 +
+ 3 files changed, 116 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c b/drivers/p=
+hy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
+index 966d79c98f9b..b8b6589cee35 100644
+--- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
++++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
+@@ -45,6 +45,73 @@
+ #define CSIPHY_SETTLE_CNT_LOWER_BYTE			2
+ #define CSIPHY_SKEW_CAL					7
+=20
++/* 7nm 2PH v 1.1 2p5Gbps 4 lane DPHY mode */
++static const struct
++mipi_csi2phy_lane_regs lane_regs_sm8150[] =3D {
++	{.reg_addr =3D 0x0004, .reg_data =3D 0x0c, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x002c, .reg_data =3D 0x01, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0034, .reg_data =3D 0x0f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x001c, .reg_data =3D 0x0a, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0014, .reg_data =3D 0x60, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x003c, .reg_data =3D 0xb8, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0000, .reg_data =3D 0x90, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0008, .reg_data =3D 0x0e, .param_type =3D CSIPHY_SETTLE_=
+CNT_LOWER_BYTE},
++	{.reg_addr =3D 0x0010, .reg_data =3D 0x52, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0038, .reg_data =3D 0xfe, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0060, .reg_data =3D 0x00, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0064, .reg_data =3D 0x7f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0704, .reg_data =3D 0x0c, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x072c, .reg_data =3D 0x01, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0734, .reg_data =3D 0x0f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x071c, .reg_data =3D 0x0a, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0714, .reg_data =3D 0x60, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0728, .reg_data =3D 0x04, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x073c, .reg_data =3D 0xb8, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0700, .reg_data =3D 0x80, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0708, .reg_data =3D 0x0e, .param_type =3D CSIPHY_SETTLE_=
+CNT_LOWER_BYTE},
++	{.reg_addr =3D 0x070c, .reg_data =3D 0xa5, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0710, .reg_data =3D 0x52, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0738, .reg_data =3D 0x1f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0760, .reg_data =3D 0x00, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0764, .reg_data =3D 0x7f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0204, .reg_data =3D 0x0c, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x022c, .reg_data =3D 0x01, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0234, .reg_data =3D 0x0f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x021c, .reg_data =3D 0x0a, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0214, .reg_data =3D 0x60, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x023c, .reg_data =3D 0xb8, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0200, .reg_data =3D 0x90, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0208, .reg_data =3D 0x0e, .param_type =3D CSIPHY_SETTLE_=
+CNT_LOWER_BYTE},
++	{.reg_addr =3D 0x0210, .reg_data =3D 0x52, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0238, .reg_data =3D 0xfe, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0260, .reg_data =3D 0x00, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0264, .reg_data =3D 0x7f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0404, .reg_data =3D 0x0c, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x042c, .reg_data =3D 0x01, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0434, .reg_data =3D 0x0f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x041c, .reg_data =3D 0x0a, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0414, .reg_data =3D 0x60, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x043c, .reg_data =3D 0xb8, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0400, .reg_data =3D 0x90, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0408, .reg_data =3D 0x0e, .param_type =3D CSIPHY_SETTLE_=
+CNT_LOWER_BYTE},
++	{.reg_addr =3D 0x0410, .reg_data =3D 0x52, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0438, .reg_data =3D 0xfe, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0460, .reg_data =3D 0x00, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0464, .reg_data =3D 0x7f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0604, .reg_data =3D 0x0c, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x062c, .reg_data =3D 0x01, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0634, .reg_data =3D 0x0f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x061c, .reg_data =3D 0x0a, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0614, .reg_data =3D 0x60, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x063c, .reg_data =3D 0xb8, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0600, .reg_data =3D 0x90, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0608, .reg_data =3D 0x0e, .param_type =3D CSIPHY_SETTLE_=
+CNT_LOWER_BYTE},
++	{.reg_addr =3D 0x0610, .reg_data =3D 0x52, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0638, .reg_data =3D 0xfe, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0660, .reg_data =3D 0x00, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++	{.reg_addr =3D 0x0664, .reg_data =3D 0x7f, .param_type =3D CSIPHY_DEFAULT=
+_PARAMS},
++};
++
+ /* 4nm 2PH v 2.1.2 2p5Gbps 4 lane DPHY mode */
+ static const struct
+ mipi_csi2phy_lane_regs lane_regs_x1e80100[] =3D {
+@@ -352,6 +419,36 @@ static const struct mipi_csi2phy_hw_ops phy_qcom_mipi_=
+csi2_ops_3ph_1_0 =3D {
+ 	.lanes_disable =3D phy_qcom_mipi_csi2_lanes_disable,
+ };
+=20
++static const char * const sm8150_clks[] =3D {
++	"core",
++	"timer"
++};
++
++static const char * const sm8150_supplies[] =3D {
++	"vdda-phy",
++	"vdda-pll"
++};
++
++static struct mipi_csi2_genpd sm8150_genpds[] =3D {
++	{ .name =3D "top", .scaled =3D false },
++};
++
++const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_sm8150 =3D {
++	.ops =3D &phy_qcom_mipi_csi2_ops_3ph_1_0,
++	.reg_info =3D {
++		.init_seq =3D lane_regs_sm8150,
++		.lane_array_size =3D ARRAY_SIZE(lane_regs_sm8150),
++		.common_regs_offset =3D 0x800,
++	},
++	.supply_names =3D (const char **)sm8150_supplies,
++	.num_supplies =3D ARRAY_SIZE(sm8150_supplies),
++	.clk_names =3D (const char **)sm8150_clks,
++	.num_clk =3D ARRAY_SIZE(sm8150_clks),
++	.timer_rate_hz =3D 300000000,
++	.genpds =3D sm8150_genpds,
++	.num_genpds =3D ARRAY_SIZE(sm8150_genpds),
++};
++
+ static const char * const x1e_clks[] =3D {
+ 	"core",
+ 	"timer",
+diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c b/drivers/phy/q=
+ualcomm/phy-qcom-mipi-csi2-core.c
+index c0a4fa20eaf0..3a45b8766311 100644
+--- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
++++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
+@@ -68,7 +68,11 @@ phy_qcom_mipi_csi2_set_clock_rates(struct mipi_csi2phy_d=
+evice *csi2phy,
+ 		goto unset_opp_rate;
+ 	}
+=20
+-	timer_rate =3D clk_round_rate(csi2phy->timer_clk, link_freq / 4);
++	if (csi2phy->soc_cfg->timer_rate_hz)
++		timer_rate =3D clk_round_rate(csi2phy->timer_clk,
++					    csi2phy->soc_cfg->timer_rate_hz);
++	else
++		timer_rate =3D clk_round_rate(csi2phy->timer_clk, link_freq / 4);
+ 	if (timer_rate <=3D 0) {
+ 		ret =3D -ENODEV;
+ 		goto unset_opp_rate;
+@@ -233,6 +237,15 @@ static int phy_qcom_mipi_csi2_attach_pm_domains(struct=
+ mipi_csi2phy_device *csi2
+ 	const char **pd_names;
+ 	int i;
+=20
++	/*
++	 * platform_probe() auto-attaches a single power domain during probe.
++	 * Detach it first so devm_pm_domain_attach_list() can attach all
++	 * domains by name (otherwise it returns -EEXIST for single-domain
++	 * SoCs such as SM8150).
++	 */
++	if (csi2phy->dev->pm_domain)
++		dev_pm_domain_detach(csi2phy->dev, false);
++
+ 	pd_names =3D devm_kzalloc(csi2phy->dev,
+ 				sizeof(char *) * csi2phy->soc_cfg->num_genpds,
+ 				GFP_KERNEL);
+@@ -443,6 +456,7 @@ static int phy_qcom_mipi_csi2_probe(struct platform_dev=
+ice *pdev)
+ }
+=20
+ static const struct of_device_id phy_qcom_mipi_csi2_of_match_table[] =3D {
++	{ .compatible	=3D "qcom,sm8150-csi2-phy", .data =3D &mipi_csi2_dphy_sm815=
+0 },
+ 	{ .compatible	=3D "qcom,x1e80100-csi2-phy", .data =3D &mipi_csi2_dphy_4nm=
+_x1e },
+ 	{ }
+ };
+diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h b/drivers/phy/qualco=
+mm/phy-qcom-mipi-csi2.h
+index 7e55ae007370..4da9f12d4f8d 100644
+--- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h
++++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h
+@@ -68,6 +68,9 @@ struct mipi_csi2phy_soc_cfg {
+ 	const char ** const clk_names;
+ 	const unsigned int num_clk;
+=20
++	/* 0 =3D derive timer rate from link_freq/4; non-zero =3D fixed rate */
++	unsigned long timer_rate_hz;
++
+ 	const struct mipi_csi2_genpd *genpds;
+ 	const unsigned int num_genpds;
+ };
+@@ -92,6 +95,7 @@ struct mipi_csi2phy_device {
+ 	u32 hw_version;
+ };
+=20
++extern const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_sm8150;
+ extern const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_4nm_x1e;
+=20
+ #endif /* __PHY_QCOM_MIPI_CSI2_H__ */
+
+--=20
+2.56.0
+From nobody Wed Dec 23 17:37:07 2026
+Authentication-Results: smtp.subspace.kernel.org;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1793990201;
+	b=Jnq/QM/RnNAeApCy5JY3qenBckia1i5DdOeTR7UD1wTs2mIfkyCYpWBO+MoFMjwOXS7j
+	 vgf6fNslNHma4fX4IMNCUJBOHzFH0sKUfNXjAaKB3gsUCpUXMoCbOEXUzdqoE+cq/PQMF
+	 DwcvlMzDC8w/RisL/ewq7UuYAJZEEMD6+i+z5aNjPVRLh5/vuxhJt81wsxWvOh2kQdp4B
+	 mF7SI92rR+oTHX4Fm77errqveNTYvJ1xXlBhOnjRB1MqziUX3hzy4n6uylhfO5LKVQp63
+	 M0gBjCnH4AppFeHZHBfMzLyZhCz1VHgHhsXFsKv2JWvTB5+PBAcQbO4cw16RdK9TN5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1793990201;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TsuNq2OheNSTqk8/gL9IbJScHhDNNcxGyEjKvs+yA0c=;
+	b=JvMlgOAP3Jy0dz+t4vYFvsUso4dvFEoXSyww+sOfs6Bw5wmI7F1M8P+vuLhP4kUGYYXP
+	 yN6B/pi9yUvSnpExLn+0rEZlwZ+8eWsjPIolNDEyGjls08hFsVrT2/aNyAthB5g7FjGou
+	 +xYfSGI1et5HY+Iry9+uCkpRdIdyq3ehZ3DnXae5A5jWg/eF/aRqFBSkeOb+PL2mKLDaS
+	 t/ofBh+NasvYBc8z1zClU5pw9CGuWUzhh1rD1OiNS0Zkb2UJ/j0Os/tDWzTO7KyOiEiQf
+	 SHMKaD7jaYIGHlJ+cmLrwX4XyWqhErELtjwFNmmEsJYehBtF12aUJExUat12zwCZFBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=RNomdTr8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EFB606D828;
+	Fri,  6 Nov 2026 18:36:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=RNomdTr8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1793990201;
+	b=qiSctHSLjJKiV1XNuUHFx06u+16vA6Jpijpu4fPTB6qk+kCYr7EX53PYsRDmv6RQrFZD
+	 4kjqMuIrs20W7UEVoDzJhmNfHP3gLSbG55isxz/7SBnGuESuVy8L9Al5nawLJeKVqn/3W
+	 srgcjwh8fKRV0/rkHLXKaTmdLzsX82VVmJeW7E1w3ENy9JJv0nA9ZITlbSsrYp3vdqoXG
+	 7i9CngtA+a8QBEpy9I1G7mb1xNf+VeoqcMR2mAesejFxp/a1aDC893UGJKY73AxZmsOfT
+	 OO5fBd5bj8Q4TeXHuo8zLRMba3tQUKQGJAdJGBxEpt4rPoB+hTzotqRkjMgi0hV1T2w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1793990201;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TsuNq2OheNSTqk8/gL9IbJScHhDNNcxGyEjKvs+yA0c=;
+	b=jqxQhn4QzTXhe0yE3DK0PXDQuONAA+zkqUZan9GbN0bQA0Waqn+45FUTRrd5kyLxD7LL
+	 n0t2EVNUv/CyGlxXsbE7PVpjZgx/Gz+oMvSulScMmbLiwuvotEBGPLbN8dKzCu/SZp3/P
+	 QUhl4nhdrGzCNJz7WOjhttfrSMfRFi/pcHkk/rRrCw/qBzVkugE98D9/RIGvhEgcnrZrU
+	 n7bhAkWGTgoFnAe3qezS8tho4j0MQOAh8H3iPnSXLWfqjavsoEXGkbXqpjsm0NT/vkTB2
+	 TssAjV2UyLuuJv7SORnIv8VcEKAv8KQkNwCcPeiHWfYfz8EqdkwaMBj/tXMWh//P8eQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 06FEB1F008A7;
+	Fri,  6 Nov 2026 18:36:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1793990201;
+	bh=TsuNq2OheNSTqk8/gL9IbJScHhDNNcxGyEjKvs+yA0c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RNomdTr8XlEH2fxrIVATX4DXNL60uzjO1/9fC/OEfxRnyM/EOHAKw1m+QFNB7JXd1
+	 +8SK717r5ynAvuCXLNK9jQTyLra6Qph9X9T0P2BysJ9PR4r2PoqgVwQVzjFUuazuLG
+	 LXnIWGtCLKKjHJBAP62jaRwPXlxYmVDlG8hNOWsobneZguFkd4xy6FmxDHkHW2HRw3
+	 cTob+pvQxOr4BAVfozWOx7VKyGN8YZjRIIojgH402L4xgU9ASK15hS3Yx/Pkma5PMu
+	 zo9m7D4c+ADVSo91rcTwF57ivWAYpWQDzo/hkGQelR4BJJMuANTLFiwrfijW7A7THy
+	 y4jZtEOSX6npA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7EAC347829;
+	Fri,  6 Nov 2026 18:36:37 +0000 (UTC)
+From: Andrew Gigena via B4 Relay <devnull+mail.andrewgigena.dev@kernel.org>
+Date: Fri, 06 Nov 2026 18:35:39 +0000
+Subject: [PATCH v3 7/7] arm64: dts: qcom: sm8150: Add CAMSS and CCI nodes
+X-Mailing-List: linux-kernel@vger.kernel.org
+List-Id: <linux-kernel.vger.kernel.org>
+List-Post: <mailto:linux-kernel@vger.kernel.org>
+List-Help: <mailto:linux-kernel+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-7-0103e8a0bbcd@andrewgigena.dev>
+References: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: 
+ <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+ Andrew Gigena <mail@andrewgigena.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1793990195; l=13107;
+ i=mail@andrewgigena.dev; s=20261104; h=from:subject:message-id;
+ bh=wZwrsoUDBqcXubxpglOHtI9ltv3LEaZKNJvQ/8Ba4ug=;
+ b=1HWIC7qdT+/bR9cZ1qHK+5C/DjsRz2nAkmfkmSIVHn85TQCtSOEU9LSPgwPI7o6cmrQXmFNXX
+ wt0OT5H0lkvCTVsAc6ibq1hOAph8Ua+Byr7/CAKiQOMf5tLRD572pJl
+X-Developer-Key: i=mail@andrewgigena.dev; a=ed25519;
+ pk=OMhlYIBaOEC8g4mJ4JCKy7kbg+lrwRxuujieZF8Ne6U=
+X-Endpoint-Received: by B4 Relay for mail@andrewgigena.dev/20261104 with
+ auth_id=1402
+X-Original-From: Andrew Gigena <mail@andrewgigena.dev>
+Reply-To: mail@andrewgigena.dev
+Content-Transfer-Encoding: quoted-printable
+
+From: Andrew Gigena <mail@andrewgigena.dev>
+
+Describe the SM8150 CAMSS block and its CSID, VFE and VFE-Lite
+instances, together with the four dedicated CSI2 PHYs, the two CCI
+controllers and their I2C buses.
+
+The CAMSS node exposes four CSI input ports, each linked to one
+CSI2 PHY output port, and references the CAMCC clocks and GDSCs, the
+interconnects and the IOMMU streams. Each of the four CSIPHY I/O
+spaces is described by its own qcom,sm8150-csi2-phy node, fed by the
+CSIPHY clocks and the Titan top power domain; the vdda-phy and
+vdda-pll supplies are board-specific. The CCI nodes describe the
+CCI0/CCI1 I2C buses, and the TLMM pinctrl states for their clock and
+data lines are added to the existing pin controller node.
+
+All new nodes are left disabled. The PHY supplies and the sensor
+wiring are board-specific, so they belong in the board DTS that
+enables the controller.
+
+Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+---
+ arch/arm64/boot/dts/qcom/sm8150.dtsi | 488 +++++++++++++++++++++++++++++++=
+++++
+ 1 file changed, 488 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qco=
+m/sm8150.dtsi
+index 293fcbacff34..008f787235b8 100644
+--- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+@@ -2736,6 +2736,86 @@ wake-pins {
+ 					bias-pull-up;
+ 				};
+ 			};
++
++			cci0_default: cci0-default-state {
++				cci0_i2c0_default: cci0-i2c0-default-pins {
++					/* SDA, SCL */
++					pins =3D "gpio17", "gpio18";
++					function =3D "cci_i2c";
++
++					bias-pull-up;
++					drive-strength =3D <2>; /* 2 mA */
++				};
++
++				cci0_i2c1_default: cci0-i2c1-default-pins {
++					/* SDA, SCL */
++					pins =3D "gpio19", "gpio20";
++					function =3D "cci_i2c";
++
++					bias-pull-up;
++					drive-strength =3D <2>; /* 2 mA */
++				};
++			};
++
++			cci0_sleep: cci0-sleep-state {
++				cci0_i2c0_sleep: cci0-i2c0-sleep-pins {
++					/* SDA, SCL */
++					pins =3D "gpio17", "gpio18";
++					function =3D "cci_i2c";
++
++					drive-strength =3D <2>; /* 2 mA */
++					bias-pull-down;
++				};
++
++				cci0_i2c1_sleep: cci0-i2c1-sleep-pins {
++					/* SDA, SCL */
++					pins =3D "gpio19", "gpio20";
++					function =3D "cci_i2c";
++
++					drive-strength =3D <2>; /* 2 mA */
++					bias-pull-down;
++				};
++			};
++
++			cci1_default: cci1-default-state {
++				cci1_i2c0_default: cci1-i2c0-default-pins {
++					/* SDA, SCL */
++					pins =3D "gpio31", "gpio32";
++					function =3D "cci_i2c";
++
++					bias-pull-up;
++					drive-strength =3D <2>; /* 2 mA */
++				};
++
++				cci1_i2c1_default: cci1-i2c1-default-pins {
++					/* SDA, SCL */
++					pins =3D "gpio33", "gpio34";
++					function =3D "cci_i2c";
++
++					bias-pull-up;
++					drive-strength =3D <2>; /* 2 mA */
++				};
++			};
++
++			cci1_sleep: cci1-sleep-state {
++				cci1_i2c0_sleep: cci1-i2c0-sleep-pins {
++					/* SDA, SCL */
++					pins =3D "gpio31", "gpio32";
++					function =3D "cci_i2c";
++
++					bias-pull-down;
++					drive-strength =3D <2>; /* 2 mA */
++				};
++
++				cci1_i2c1_sleep: cci1-i2c1-sleep-pins {
++					/* SDA, SCL */
++					pins =3D "gpio33", "gpio34";
++					function =3D "cci_i2c";
++
++					bias-pull-down;
++					drive-strength =3D <2>; /* 2 mA */
++				};
++			};
+ 		};
+=20
+ 		remoteproc_mpss: remoteproc@4080000 {
+@@ -3782,6 +3862,414 @@ camnoc_virt: interconnect@ac00000 {
+ 			qcom,bcm-voters =3D <&apps_bcm_voter>;
+ 		};
+=20
++		cci0: cci@ac4a000 {
++			compatible =3D "qcom,sm8150-cci", "qcom,msm8996-cci";
++			#address-cells =3D <1>;
++			#size-cells =3D <0>;
++
++			reg =3D <0 0xac4a000 0 0x1000>;
++			interrupts =3D <GIC_SPI 460 IRQ_TYPE_EDGE_RISING>;
++			power-domains =3D <&camcc TITAN_TOP_GDSC>;
++
++			clocks =3D <&camcc CAM_CC_CAMNOC_AXI_CLK>,
++				 <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
++				 <&camcc CAM_CC_CPAS_AHB_CLK>,
++				 <&camcc CAM_CC_CCI_0_CLK>,
++				 <&camcc CAM_CC_CCI_0_CLK_SRC>;
++			clock-names =3D "camnoc_axi",
++				      "slow_ahb_src",
++				      "cpas_ahb",
++				      "cci",
++				      "cci_src";
++
++			pinctrl-0 =3D <&cci0_default>;
++			pinctrl-1 =3D <&cci0_sleep>;
++			pinctrl-names =3D "default", "sleep";
++
++			status =3D "disabled";
++
++			cci0_i2c0: i2c-bus@0 {
++				reg =3D <0>;
++				clock-frequency =3D <1000000>;
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++			};
++
++			cci0_i2c1: i2c-bus@1 {
++				reg =3D <1>;
++				clock-frequency =3D <1000000>;
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++			};
++		};
++
++		cci1: cci@ac4b000 {
++			compatible =3D "qcom,sm8150-cci", "qcom,msm8996-cci";
++			#address-cells =3D <1>;
++			#size-cells =3D <0>;
++
++			reg =3D <0 0xac4b000 0 0x1000>;
++			interrupts =3D <GIC_SPI 271 IRQ_TYPE_EDGE_RISING>;
++			power-domains =3D <&camcc TITAN_TOP_GDSC>;
++
++			clocks =3D <&camcc CAM_CC_CAMNOC_AXI_CLK>,
++				 <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
++				 <&camcc CAM_CC_CPAS_AHB_CLK>,
++				 <&camcc CAM_CC_CCI_1_CLK>,
++				 <&camcc CAM_CC_CCI_1_CLK_SRC>;
++			clock-names =3D "camnoc_axi",
++				      "slow_ahb_src",
++				      "cpas_ahb",
++				      "cci",
++				      "cci_src";
++
++			pinctrl-0 =3D <&cci1_default>;
++			pinctrl-1 =3D <&cci1_sleep>;
++			pinctrl-names =3D "default", "sleep";
++
++			status =3D "disabled";
++
++			cci1_i2c0: i2c-bus@0 {
++				reg =3D <0>;
++				clock-frequency =3D <1000000>;
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++			};
++
++			cci1_i2c1: i2c-bus@1 {
++				reg =3D <1>;
++				clock-frequency =3D <1000000>;
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++			};
++		};
++
++		camss: isp@acaf000 {
++			compatible =3D "qcom,sm8150-camss";
++			status =3D "disabled";
++
++			reg =3D <0 0xacaf000 0 0x4000>,
++			      <0 0xacb3000 0 0x1000>,
++			      <0 0xacb6000 0 0x4000>,
++			      <0 0xacba000 0 0x1000>,
++			      <0 0xacc4000 0 0x4000>,
++			      <0 0xacc8000 0 0x1000>,
++			      <0 0xaccb000 0 0x4000>,
++			      <0 0xaccf000 0 0x1000>;
++
++			reg-names =3D "vfe0",
++				    "csid0",
++				    "vfe1",
++				    "csid1",
++				    "vfe_lite0",
++				    "csid_lite0",
++				    "vfe_lite1",
++				    "csid_lite1";
++
++			interrupts =3D <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 467 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 469 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 360 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 359 IRQ_TYPE_EDGE_RISING>;
++
++			interrupt-names =3D "vfe0",
++					  "csid0",
++					  "vfe1",
++					  "csid1",
++					  "vfe_lite0",
++					  "csid_lite0",
++					  "vfe_lite1",
++					  "csid_lite1";
++
++			power-domains =3D <&camcc IFE_0_GDSC>,
++					<&camcc IFE_1_GDSC>,
++					<&camcc TITAN_TOP_GDSC>;
++			power-domain-names =3D "ife0",
++					     "ife1",
++					     "top";
++
++			clocks =3D <&camcc CAM_CC_CAMNOC_AXI_CLK>,
++				 <&camcc CAM_CC_CPAS_AHB_CLK>,
++				 <&camcc CAM_CC_IFE_0_AXI_CLK>,
++				 <&camcc CAM_CC_IFE_0_CLK>,
++				 <&camcc CAM_CC_IFE_0_CPHY_RX_CLK>,
++				 <&camcc CAM_CC_IFE_0_CSID_CLK>,
++				 <&camcc CAM_CC_IFE_1_AXI_CLK>,
++				 <&camcc CAM_CC_IFE_1_CLK>,
++				 <&camcc CAM_CC_IFE_1_CPHY_RX_CLK>,
++				 <&camcc CAM_CC_IFE_1_CSID_CLK>,
++				 <&camcc CAM_CC_IFE_LITE_0_CLK>,
++				 <&camcc CAM_CC_IFE_LITE_0_CPHY_RX_CLK>,
++				 <&camcc CAM_CC_IFE_LITE_0_CSID_CLK>,
++				 <&camcc CAM_CC_IFE_LITE_1_CLK>,
++				 <&camcc CAM_CC_IFE_LITE_1_CPHY_RX_CLK>,
++				 <&camcc CAM_CC_IFE_LITE_1_CSID_CLK>,
++				 <&gcc GCC_CAMERA_AHB_CLK>,
++				 <&gcc GCC_CAMERA_HF_AXI_CLK>,
++				 <&gcc GCC_CAMERA_SF_AXI_CLK>;
++			clock-names =3D "camnoc_axi",
++				      "cpas_ahb",
++				      "vfe0_axi",
++				      "vfe0",
++				      "vfe0_cphy_rx",
++				      "vfe0_csid",
++				      "vfe1_axi",
++				      "vfe1",
++				      "vfe1_cphy_rx",
++				      "vfe1_csid",
++				      "vfe_lite0",
++				      "vfe_lite0_cphy_rx",
++				      "vfe_lite0_csid",
++				      "vfe_lite1",
++				      "vfe_lite1_cphy_rx",
++				      "vfe_lite1_csid",
++				      "gcc_ahb",
++				      "gcc_axi_hf",
++				      "gcc_axi_sf";
++
++			iommus =3D <&apps_smmu 0x840 0x620>,
++				 <&apps_smmu 0x860 0x620>,
++				 <&apps_smmu 0xa40 0x620>,
++				 <&apps_smmu 0xa60 0x620>,
++				 <&apps_smmu 0xc40 0x620>,
++				 <&apps_smmu 0xc60 0x620>,
++				 <&apps_smmu 0xe40 0x620>,
++				 <&apps_smmu 0xe60 0x620>;
++
++			interconnects =3D <&gem_noc MASTER_AMPSS_M0 0 &config_noc SLAVE_CAMERA_=
+CFG 0>,
++					<&mmss_noc MASTER_CAMNOC_HF0 0 &mc_virt SLAVE_EBI_CH0 0>,
++					<&mmss_noc MASTER_CAMNOC_SF 0 &mc_virt SLAVE_EBI_CH0 0>,
++					<&mmss_noc MASTER_CAMNOC_HF1 0 &mc_virt SLAVE_EBI_CH0 0>;
++			interconnect-names =3D "cam_ahb",
++					     "cam_hf_0_mnoc",
++					     "cam_sf_0_mnoc",
++					     "cam_hf_1_mnoc";
++
++			ports {
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++
++				port@0 {
++					reg =3D <0>;
++
++					camss_csi0_in: endpoint {
++						remote-endpoint =3D <&csiphy0_out>;
++					};
++				};
++
++				port@1 {
++					reg =3D <1>;
++
++					camss_csi1_in: endpoint {
++						remote-endpoint =3D <&csiphy1_out>;
++					};
++				};
++
++				port@2 {
++					reg =3D <2>;
++
++					camss_csi2_in: endpoint {
++						remote-endpoint =3D <&csiphy2_out>;
++					};
++				};
++
++				port@3 {
++					reg =3D <3>;
++
++					camss_csi3_in: endpoint {
++						remote-endpoint =3D <&csiphy3_out>;
++					};
++				};
++			};
++		};
++
++		csiphy0: phy@ac65000 {
++			compatible =3D "qcom,sm8150-csi2-phy";
++			reg =3D <0 0xac65000 0 0x1000>;
++			status =3D "disabled";
++
++			clocks =3D <&camcc CAM_CC_CSIPHY0_CLK>,
++				 <&camcc CAM_CC_CSI0PHYTIMER_CLK>;
++			clock-names =3D "core",
++				      "timer";
++
++			interrupts =3D <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>;
++
++			operating-points-v2 =3D <&csiphy0_opp_table>;
++
++			power-domains =3D <&camcc TITAN_TOP_GDSC>;
++			power-domain-names =3D "top";
++
++			ports {
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++
++				port@0 {
++					reg =3D <0>;
++
++					csiphy0_in: endpoint {
++					};
++				};
++
++				port@1 {
++					reg =3D <1>;
++
++					csiphy0_out: endpoint {
++						remote-endpoint =3D <&camss_csi0_in>;
++					};
++				};
++			};
++
++			csiphy0_opp_table: opp-table {
++				compatible =3D "operating-points-v2";
++
++				opp-400000000 {
++					opp-hz =3D /bits/ 64 <400000000>;
++				};
++			};
++		};
++
++		csiphy1: phy@ac66000 {
++			compatible =3D "qcom,sm8150-csi2-phy";
++			reg =3D <0 0xac66000 0 0x1000>;
++			status =3D "disabled";
++
++			clocks =3D <&camcc CAM_CC_CSIPHY1_CLK>,
++				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>;
++			clock-names =3D "core",
++				      "timer";
++
++			interrupts =3D <GIC_SPI 478 IRQ_TYPE_EDGE_RISING>;
++
++			operating-points-v2 =3D <&csiphy1_opp_table>;
++
++			power-domains =3D <&camcc TITAN_TOP_GDSC>;
++			power-domain-names =3D "top";
++
++			ports {
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++
++				port@0 {
++					reg =3D <0>;
++
++					csiphy1_in: endpoint {
++					};
++				};
++
++				port@1 {
++					reg =3D <1>;
++
++					csiphy1_out: endpoint {
++						remote-endpoint =3D <&camss_csi1_in>;
++					};
++				};
++			};
++
++			csiphy1_opp_table: opp-table {
++				compatible =3D "operating-points-v2";
++
++				opp-400000000 {
++					opp-hz =3D /bits/ 64 <400000000>;
++				};
++			};
++		};
++
++		csiphy2: phy@ac67000 {
++			compatible =3D "qcom,sm8150-csi2-phy";
++			reg =3D <0 0xac67000 0 0x1000>;
++			status =3D "disabled";
++
++			clocks =3D <&camcc CAM_CC_CSIPHY2_CLK>,
++				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>;
++			clock-names =3D "core",
++				      "timer";
++
++			interrupts =3D <GIC_SPI 479 IRQ_TYPE_EDGE_RISING>;
++
++			operating-points-v2 =3D <&csiphy2_opp_table>;
++
++			power-domains =3D <&camcc TITAN_TOP_GDSC>;
++			power-domain-names =3D "top";
++
++			ports {
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++
++				port@0 {
++					reg =3D <0>;
++
++					csiphy2_in: endpoint {
++					};
++				};
++
++				port@1 {
++					reg =3D <1>;
++
++					csiphy2_out: endpoint {
++						remote-endpoint =3D <&camss_csi2_in>;
++					};
++				};
++			};
++
++			csiphy2_opp_table: opp-table {
++				compatible =3D "operating-points-v2";
++
++				opp-400000000 {
++					opp-hz =3D /bits/ 64 <400000000>;
++				};
++			};
++		};
++
++		csiphy3: phy@ac68000 {
++			compatible =3D "qcom,sm8150-csi2-phy";
++			reg =3D <0 0xac68000 0 0x1000>;
++			status =3D "disabled";
++
++			clocks =3D <&camcc CAM_CC_CSIPHY3_CLK>,
++				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>;
++			clock-names =3D "core",
++				      "timer";
++
++			interrupts =3D <GIC_SPI 448 IRQ_TYPE_EDGE_RISING>;
++
++			operating-points-v2 =3D <&csiphy3_opp_table>;
++
++			power-domains =3D <&camcc TITAN_TOP_GDSC>;
++			power-domain-names =3D "top";
++
++			ports {
++				#address-cells =3D <1>;
++				#size-cells =3D <0>;
++
++				port@0 {
++					reg =3D <0>;
++
++					csiphy3_in: endpoint {
++					};
++				};
++
++				port@1 {
++					reg =3D <1>;
++
++					csiphy3_out: endpoint {
++						remote-endpoint =3D <&camss_csi3_in>;
++					};
++				};
++			};
++
++			csiphy3_opp_table: opp-table {
++				compatible =3D "operating-points-v2";
++
++				opp-400000000 {
++					opp-hz =3D /bits/ 64 <400000000>;
++				};
++			};
++		};
++
+ 		camcc: clock-controller@ad00000 {
+ 			compatible =3D "qcom,sm8150-camcc";
+ 			reg =3D <0 0x0ad00000 0 0x10000>;
+
+--=20
+2.56.0

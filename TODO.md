@@ -10,13 +10,18 @@ in der CI (Build/Test) belegt ist. Kein Flashen/Modprobe auf dem Handy ohne eige
 **Abnahme:** CI grün ✅, Artefakt `camss-module` (qcom-camss.ko, 1,95 MB), Inspect-Schritt zeigt `MODULE: …qcom-camss.ko`
 **Hinweise:** Modul heißt in v7.2 `qcom-camss.ko`; voller Kernel-Build nötig (Module.symvers für Modpost); ccache eingebaut
 
-## M2 — SM8150-Ressourcentabellen (echte Werte)
-- [ ] `csiphy_res_sm8150`, `csid_res_sm8150`, `vfe_res_sm8150`, `icc_res_sm8150` aus
-      Downstream-DT (`sm8150-camera.dtsi`: CSIPHY@0xac65000…, CCI@0xac4a000/4b000, IRQ 477/478/479/448/460/271)
-      + `cam_isp/isp_hw_mgr/`-HW-Tabellen + camcc-sm8150 ableiten
-- [ ] `camss_resources.version = CAMSS_8150` eigenständig (nicht mehr Alias sm6150)
-- [ ] `clock-xlate`/ICC-Pfade plausibilisieren
-**Abnahme:** Diff zeigt je Instanz Regs/IRQ/Clocks; Build grün
+## M2 — SM8150-Ressourcentabellen (echte Werte) 🚧 CI-Lauf anstehend
+- [x] `csiphy_res_sm8150`, `csid_res_sm8150`, `vfe_res_sm8150`, `icc_res_sm8150`
+      — aus Gigena v3 übernommen (`docs/gigena-v3/serie-sm8150-camss-v3.mbox`, Patches 3+4);
+      4×CSIPHY, 4×CSID, 4×VFE-170, ICC; Referenz-Ops: `csiphy_ops_3ph_1_0`,
+      `csid_ops_gen2`, `vfe_ops_170` (alle in v7.2 vorhanden)
+- [x] `camss_resources.version = CAMSS_8150` eigenständig (Platzhalter/sm6150-Alias ersetzt)
+- [x] `CAMSS_8150`-Enum (camss.h) + `case CAMSS_8150` in csiphy (Is-Gen2, Lane-Regs)
+- [x] `0002` VFE-Lite-Clock-Match-by-name (Gigena Patch 3, SM8150-Runtime-Voraussetzung)
+- [x] `git apply` 0001+0002 auf frischem v7.2-Pristine verifiziert
+- [x] `clock-xlate`/ICC-Pfade: aus Gigena-Diff uebernommen
+- [ ] CI grün mit echten Tabellen
+**Abnahme:** Diff zeigt echte Ops/Regs; Build grün (CI-Lauf prueft)
 
 ## M3 — Device-Tree-Overlay Raphael
 - [ ] Basis: `sm8150.dtsi`-Architektur (SMMU/CPAS/IRQ-Nodes) + `qcom,sm8150-camss`-Node
