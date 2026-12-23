@@ -30,13 +30,14 @@ jobs:
 
       - name: Inspect module
         run: |
-          MOD=linux/drivers/media/platform/qcom/camss/camss.ko
+          MOD=$(ls linux/drivers/media/platform/qcom/camss/*.ko | head -1)
+          echo "MODULE: $MOD"
           ls -la "$MOD"
           aarch64-linux-gnu-modinfo "$MOD" 2>/dev/null | grep -E 'filename|vermagic|alias' | head -20 || true
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: camss.ko
-          path: linux/drivers/media/platform/qcom/camss/camss.ko
+          name: camss-module
+          path: linux/drivers/media/platform/qcom/camss/*.ko
           if-no-files-found: error

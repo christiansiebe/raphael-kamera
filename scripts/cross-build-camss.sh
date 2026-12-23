@@ -39,7 +39,7 @@ make ARCH=arm64 CROSS_COMPILE="$CROSS" modules_prepare -j"$NCPU" >/dev/null
 echo "==> build camss.ko"
 make ARCH=arm64 CROSS_COMPILE="$CROSS" drivers/media/platform/qcom/camss/ -j"$NCPU"
 
-MOD=drivers/media/platform/qcom/camss/camss.ko
-[ -f "$MOD" ] || { echo "FEHLER: $MOD nicht gebaut"; exit 1; }
+MOD=$(ls drivers/media/platform/qcom/camss/*.ko 2>/dev/null | head -1)
+[ -n "$MOD" ] && [ -f "$MOD" ] || { echo "FEHLER: kein camss-Modul gebaut"; exit 1; }
 echo "OK: $MOD"
 file "$MOD"
