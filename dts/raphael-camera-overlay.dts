@@ -1,0 +1,35 @@
+// WIP: Board-Overlay Kamera Raphael (Mi 9T Pro).
+// Basis: qcom,sm8150-camss + qcom,sm8150-cci Knoten werden von der Andrew-Gigena-Serie
+// im sm8150.dtsi geliefert (12 reg/IRQ-Regionen, 3 power-domains, 8 iommus, 4 interconnects).
+// Hier folgt NUR die Board-Verdrahtung: Sensor-Nodes auf CCI0/CCI1 + pinctrl + Regulatoren.
+//
+// ⚠ NICHT KOMPLETT - Platzhalter. Exakte Sensor-Modelle/I2C-Adressen/Power-Steuersignale
+// müssen aus der Geräte-DTSI (xiaomi/overlay/raphael/*) bzw. dem Android-DTB-Dump übernommen
+// werden (siehe docs/RESEARCH-DOWNSTREAM-KERNEL.md, offener Punkt).
+/dts-v1/;
+/plugin/;
+
+&soc {
+	pinctrl: pinctrl@f100000 {
+	};
+
+	cci0_i2c: qcom,cci0 {
+		status = "okay";
+
+		main_cam: sensor@0 {
+			compatible = "sony,imx582"; /* TODO: echtes Modell+I2C (CCI0) verifizieren */
+			reg = <0x10>; /* TODO I2C-Adresse */
+			clocks = <&clock_camcc CAM_CC_MCLK0_CLK>;
+			/* power-supply / regulators + reset-gpios: TODO aus Geräte-DTSI */
+		};
+	};
+
+	cci1_i2c: qcom,cci1 {
+		status = "okay";
+		/* ultrawide + tele auf CCI1: TODO */
+	};
+};
+
+&camss {
+	status = "okay";
+};

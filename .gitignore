@@ -1,0 +1,8 @@
+linux/
+*.ko
+*.ko.*
+*.o
+*.cmd
+*.dtbo
+*.dtb
+__pycache__/

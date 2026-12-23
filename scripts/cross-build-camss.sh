@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Cross-Build (arm64) des camss-Moduls gegen die in linux/ liegende Kernel-Quelle.
+# Hinweis: Build nur in CI oder auf Nicht-Odroid-Hardware - nie auf dem Odroid.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ ! -d linux ]; then
+  echo "linux/ fehlt - erst ./scripts/fetch-linux.sh [TAG] ausführen."
+  exit 2
+fi
+
+CROSS="${CROSS:-aarch64-linux-gnu-}"
+NCPU="${NCPU:-$(nproc)}"
+
+for tool in "${CROSS}"gcc make; do
+  command -v "$tool" >/dev/null || { echo "fehlt: $tool"; exit 2; }
+done
+
+cd linux
+echo "==> arm64 defconfig"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" defconfig >/dev/null
+
+echo "==> enable camss + Abhängigkeiten"
+./scripts/config \
+  --enable MEDIA_SUPPORT \
+  --enable MEDIA_CAMERA_SUPPORT \
+  --enable MEDIA_CONTROLLER \
+  --enable MEDIA_CONTROLLER_REQUEST_API \
+  --enable MEDIA_PLATFORM_SUPPORT \
+  --enable MEDIA_PLATFORM_DRIVERS \
+  --enable VIDEO_DEV \
+  --enable VIDEO_V4L2 \
+  --enable V4L2_ASYNC \
+  --module VIDEO_QCOM_CAMSS
+
+echo "==> modules_prepare"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" modules_prepare -j"$NCPU" >/dev/null
+
+echo "==> build camss.ko"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" drivers/media/platform/qcom/camss/ -j"$NCPU"
+
+MOD=drivers/media/platform/qcom/camss/camss.ko
+[ -f "$MOD" ] || { echo "FEHLER: $MOD nicht gebaut"; exit 1; }
+echo "OK: $MOD"
+file "$MOD"

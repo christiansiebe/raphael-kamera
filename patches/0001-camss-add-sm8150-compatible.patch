@@ -1,0 +1,60 @@
+From: OpenHands <openhands@all-hands.dev>
+Subject: [PATCH] media: camss: add initial SM8150 (Snapdragon 855) support
+
+Add the qcom,sm8150-camss compatible and an SM8150 resources table as a
+buildable baseline for porting the camera ISP (Titan). The resource arrays
+are aliased to the SM6150 sibling until the real SM8150 CSIPHY/CSID/VFE/ICC
+data is derived from the downstream kernel.
+
+This only compiles/binds with matching DT nodes; full bring-up requires the
+follow-up device-tree and sensor patches.
+
+Signed-off-by: OpenHands <openhands@all-hands.dev>
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -6341,6 +6341,27 @@
+ 	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
+ };
+ 
++/*
++ * SM8150 (Snapdragon 855) camera ISP (Titan).
++ * TODO: real SM8150 tables from downstream sm8150-camera.dtsi
++ * (CSIPHY@0xac65000, CCI@0xac4a000, IRQ 477/478/479/448/460/271) and
++ * CAMX cam_isp/isp_hw_mgr. SM6150 arrays reused as compile-safe baseline.
++ */
++static const struct camss_resources sm8150_resources = {
++	.version = CAMSS_8150,
++	.pd_name = "top",
++	.csiphy_res = csiphy_res_sm6150,
++	.csid_res = csid_res_sm6150,
++	.vfe_res = vfe_res_sm6150,
++	.icc_res = icc_res_sm6150,
++	.icc_path_num = ARRAY_SIZE(icc_res_sm6150),
++	.csiphy_num = ARRAY_SIZE(csiphy_res_sm6150),
++	.csid_num = ARRAY_SIZE(csid_res_sm6150),
++	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
++};
++	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
++};
++
+ static const struct camss_resources sm6350_resources = {
+ 	.version = CAMSS_6350,
+ 	.pd_name = "top",
+@@ -6473,6 +6494,7 @@
+ 	{ .compatible = "qcom,sdm660-camss", .data = &sdm660_resources },
+ 	{ .compatible = "qcom,sdm670-camss", .data = &sdm670_resources },
+ 	{ .compatible = "qcom,sdm845-camss", .data = &sdm845_resources },
++	{ .compatible = "qcom,sm8150-camss", .data = &sm8150_resources },
+ 	{ .compatible = "qcom,sm6150-camss", .data = &sm6150_resources },
+ 	{ .compatible = "qcom,sm6350-camss", .data = &sm6350_resources },
+ 	{ .compatible = "qcom,sm8250-camss", .data = &sm8250_resources },
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -85,6 +85,7 @@
+ 	CAMSS_2290,
+ 	CAMSS_6150,
+ 	CAMSS_6350,
++	CAMSS_8150,
+ 	CAMSS_7280,
+ 	CAMSS_8x16,
+ 	CAMSS_8x39,

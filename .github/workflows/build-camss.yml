@@ -1,0 +1,42 @@
+name: Build camss.ko (SM8150)
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_tag:
+        description: 'Upstream Linux-Tag, z. B. v7.2'
+        required: false
+        default: 'v7.2'
+  push:
+    paths: ['patches/**', 'scripts/**', '.github/workflows/**']
+
+jobs:
+  build-camss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install cross toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-aarch64-linux-gnu make bc bison flex libssl-dev libelf-dev kmod
+
+      - name: Fetch kernel source
+        run: ./scripts/fetch-linux.sh "${{ inputs.kernel_tag || 'v7.2' }}"
+
+      - name: Build camss.ko (arm64)
+        run: ./scripts/cross-build-camss.sh
+
+      - name: Inspect module
+        run: |
+          MOD=linux/drivers/media/platform/qcom/camss/camss.ko
+          ls -la "$MOD"
+          aarch64-linux-gnu-modinfo "$MOD" 2>/dev/null | grep -E 'filename|vermagic|alias' | head -20 || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: camss.ko
+          path: linux/drivers/media/platform/qcom/camss/camss.ko
+          if-no-files-found: error
